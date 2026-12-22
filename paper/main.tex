@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\cE}{\mathcal E}\newcommand{\cD}{\mathcal D}\newcommand{\cL}{\mathsf D}\newcommand{\cA}{\mathcal A}\newcommand{\cS}{\mathcal S}
+\newcommand{\tr}{a^{\rm tree}}\newcommand{\bom}{\bar\omega}
+\title{The $R^4$ coefficient in ten dimensions is not bounded\\ away from zero by crossing, analyticity and unitarity alone}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, December 2026 (version 1.0, 23 December 2026)}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+In ten dimensions the first correction to maximal supergravity is the $R^4$ term, with coefficient $\alpha$ in Planck units. It is known that $\alpha\ge0$, and the numerical S-matrix bootstrap finds minima near $0.13$. We ask what the axioms alone imply.
+For every $\varepsilon>0$ we construct a function $M(s,t,u)$ with full crossing symmetry, analyticity in the cut domain, the exact graviton pole, the universal one-loop term of maximal supergravity as $s,t\to0$, $T/s^2\to0$ at every fixed $t$ in the cut plane, and
+$|S_\ell(s)|\le1$ for all $s>0$ and all even $\ell$, whose $R^4$ coefficient lies in $(0,\varepsilon)$. So these conditions alone do not improve the bound $\alpha\ge0$. The functions obey $|M|\le C(1+1/|stu|)$ on the whole cut domain, as every finite ansatz of the numerics does, but in our construction $C$ is not uniform in
+$\varepsilon$. The proof is analytic. These functions are not supergravity amplitudes: they follow the one-loop term only in an energy range that shrinks to zero with $\varepsilon$, and they absorb where supergravity is still elastic. Nothing is said about string theory, about the minimum in quantum gravity, or about the limit
+of the numerical ansatz. A positive bound needs a further input, such as control of the low-energy expansion up to a fixed energy. We state what that input gives.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The question.} With maximal supersymmetry the scattering of four gravitons is governed by one function $M(s,t,u)$, symmetric in its arguments, with $s+t+u=0$. In ten dimensions and Planck units ($\ell_P=1$, $8\pi G=64\pi^7$)
+the amplitude is $T=8\pi G\,s^4M$, up to a universal polarisation factor, and at low energy
+\begin{equation}\label{low} M=\frac1{stu}+\alpha+M_1(s,t,u)+\dots\end{equation}
+The first term is graviton exchange, $\alpha$ is the coefficient of $R^4$, and $M_1$, homogeneous of degree one, is the one-loop amplitude of supergravity. String theory realises all $\alpha\ge0.1389$. Guerrieri, Penedones and Vieira \cite{GPV} asked which values
+general principles allow. A dispersion relation gives $\alpha\ge0$. To find the true minimum they minimise $\alpha$ numerically over a family of crossing symmetric analytic functions subject to $|S_\ell(s)|\le1$, and extrapolate to $0.13\pm0.02$. The later work \cite{GMPV} finds
+$0.124\pm0.003$ and treats nine and eleven dimensions.
+
+\textbf{The result.} We prove that the conditions listed in Section \ref{ax} do not improve the bound $\alpha\ge0$: they are satisfied by functions with $\alpha$ as small as one likes (Theorem \ref{main}). Among the conditions is the one-loop term $M_1$. It is not imposed in \cite{GPV,GMPV}, and the
+authors of \cite{GMPV} write that ``the rigorous thing to do is to impose the right threshold behavior''. The constant in the growth condition (A3) may depend on the function; with a fixed constant the question is open.
+
+\textbf{Why it is true.} By a dispersion relation $\alpha$ is a positive sum over absorption at physical energies. The graviton pole at momentum transfer $q$ enters fixed-$t$ dispersion relations through the physical region and also through the window $0<s<|t|$,
+which is unphysical, and the axioms do not limit its size. Gravity can therefore be switched off in the physical region at impact parameters shorter than $\sqrt{\nu_0}$, for a large length squared $\nu_0$, while the pole stays exact. Beyond that distance unitarity asks for an absorption
+that contributes only $O(1/\nu_0)$ to $\alpha$. The one-loop term is part of this absorption, and fixing it as $s\to0$ does not say up to which energy it must be followed.
+
+\textbf{What is not claimed.} The functions of Theorem \ref{main} are not candidates for a theory of gravity (Section \ref{open}). We say nothing about string theory, and nothing about the smallest $\alpha$ in a consistent theory of quantum gravity. We do not claim that the numerical minima of
+\cite{GPV,GMPV} converge to zero: we have not shown that their ansatz can approximate our functions while keeping unitarity. What follows is that a positive minimum, and in particular its agreement with string theory, cannot be a consequence of these conditions alone.
+
+\textbf{Earlier work.} The nearest statement we know is by H\"aring and Zhiboedov \cite{HZ}: for graviton scattering in four dimensions at weak coupling, with meromorphic amplitudes and in units of the mass of the first heavy state, the numerical lower bound on the $R^4$ coefficient extrapolates to about $0$,
+the value of the dual bound. The bounds of \cite{CMRS} are also for weak coupling. Das and Sinha \cite{DS} minimise $\alpha$ in nine, ten and eleven dimensions with a one-scale ansatz, in ten dimensions also with additional scales, and study the partial waves of the minimising amplitudes at high energy. In ten dimensions their three truncations give
+$0.1686$, $0.1385$ and $0.1433$, and they note that, with unitarity imposed at finitely many spins and energies, such a minimum is not a rigorous bound. A bootstrap study of the ten-dimensional problem by Armanini, Guerrieri and H\"aring is announced in \cite{AGH}. We looked through the papers citing \cite{GPV} and \cite{GMPV} (INSPIRE, 22 December 2026, mostly by title) and found no statement that the infimum is zero at finite Planck length. If
+you know one, please tell the author.
+
+\section{Conditions and partial waves}\label{ax}
+Let $\cD=\{(s,t,u):s+t+u=0,\ s,t,u\notin[0,\infty)\}$, including non-real values. We ask for:
+\begin{itemize}\itemsep1pt
+\item[(A1)] $M$ is symmetric, real ($M(s^*,t^*,u^*)=M^*$) and analytic on $\cD$, with continuous boundary values except where $s$, $t$ or $u$ vanishes;
+\item[(A2)] $M-\frac1{stu}$ is bounded near $s=0$ at fixed $t\ne0$, and tends to a constant $\alpha$ as $s,t\to0$ in $\cD$;
+\item[(A3)] $|M|\le C(1+\frac1{|stu|})$ on $\cD$ for some constant $C$, and $T/s^2\to0$ as $|s|\to\infty$ at fixed $t\in\mathbb C\setminus[0,\infty)$, uniformly for $t$ in compact sets;
+\item[(A4)] $|S_\ell(s)|\le1$ for all $s>0$ and all even $\ell\ge0$;
+\item[(A5)] $M=\frac1{stu}+\alpha+M_1+o(|s|+|t|)$ as $s,t\to0$ in $\cD$, uniformly up to the boundary.
+\end{itemize}
+
+\textbf{Relation to \cite{GPV,GMPV}.} The ansatz used there is graviton exchange plus $\prod(\rho_A+1)^2$ times a polynomial in variables $\rho_s,\rho_t,\rho_u$ that map the three cut planes to the unit disc. Crossing, analyticity, reality and the bound in (A3) hold for it automatically. The condition that is imposed is (A4), on a finite set of
+spins and energies, together with conditions at large energy and large spin that (A4) implies. For the dispersive argument \cite{GPV} assume only that $T/s^4$ decays at fixed $t$, and call $T/s^2\to0$ the usual assumption. (A5) is not imposed. We know of no condition assumed there that is missing from (A1)--(A5).
+
+\textbf{Growth.} The bound in (A3) deserves a comment, because an expert will first ask how these functions grow in unphysical directions. Polynomial boundedness on all of $\cD$, or at complex $t$ near $0$, is a natural condition: it is what allows fixed-$t$ dispersion relations at complex $t$, and a finite ansatz satisfies it. Without the Gaussian averages
+of Section \ref{blocks} our construction would violate it. With them it holds, so imposing it does not change the infimum. The price is the constant: $C$ is finite for each function, but our estimate of it depends on $n$, which we increase with $\nu_0$, so we have no $C$ that is uniform as $\alpha\to0$. The searches of \cite{GPV,GMPV} do not impose a uniform constant either: the coefficients of the ansatz are free. A bound on $stu\,M$ in part of $\cD$ with a fixed constant is a different, quantitative condition; we have no functions with small $\alpha$ that satisfy it, and what it implies for
+the infimum is open.
+
+\textbf{Partial waves.} In the physical region of the $s$ channel $s>0$ stands for $s+i0$, $x=\cos\theta\in(-1,1)$, $t=-\frac s2(1-x)$, $u=-\frac s2(1+x)$. We use $y=1-x^2\in(0,1]$ throughout. Let $G_\ell$ be the Gegenbauer polynomial $C^{(7/2)}_\ell$ normalised to $G_\ell(1)=1$, so $|G_\ell|\le1$. For $f$ on $(-1,1)$ put
+\[ f_\ell=\int_{-1}^1(1-x^2)^3G_\ell(x)f(x)\,dx,\qquad S_\ell=1+ia_\ell,\qquad a_\ell(s)=C_G\,s^7\,[M(s,\cdot)]_\ell,\qquad C_G=\frac{\pi^3}{12288}.\]
+(A4) is $2\im a_\ell\ge|a_\ell|^2$. All spins are even. Put $\Lambda_\ell=(\ell+1)(\ell+2)\cdots(\ell+6)$ and, for $z>1$, $q_\ell(z)=\big[\frac1{z-x}\big]_\ell$.
+
+\begin{lemma}\label{q} (i) $q_\ell(1+2\tau)=\frac{384\,\ell!}{(\ell+3)!}\int_0^1\frac{(w(1-w))^{\ell+3}}{(\tau+w)^{\ell+1}}dw>0$; it decreases in $\tau$, and $q_\ell(1+2\tau)\le\big(\frac3{1+2\tau}\big)^{\ell+1}q_\ell(3)$ for $\tau\ge1$.
+(ii) $[1/y]_\ell=768/\Lambda_\ell$, so graviton exchange $\frac1{stu}=\frac4{s^3y}$ has $\tr_\ell=\frac{\pi^3}4\frac{s^4}{\Lambda_\ell}$.
+(iii) $\int_0^\infty\frac{\tau^2}{(1+\tau)^3}\,q_\ell(1+2\tau)\,d\tau=\frac{92160}{\Lambda_\ell^2}$.\end{lemma}
+\begin{proof} (i) Rodrigues' formula $(1-x^2)^3G_\ell=\frac{(-1)^\ell6}{2^\ell(\ell+3)!}\frac{d^\ell}{dx^\ell}(1-x^2)^{\ell+3}$, $\ell$ integrations by parts and $x=1-2w$. The last claim follows from
+$\frac1{z-x}=\sum_kx^kz^{-k-1}$, where only $k\ge\ell$ contribute, with $[x^k]_\ell\ge0$. (ii) For even $\ell$, $[1/y]_\ell=q_\ell(1)$, a beta integral. (iii) First
+$\int_0^\infty\frac{\tau^2(\tau+w)^{-\ell-1}}{(1+\tau)^3}d\tau=\frac{2\,\ell!}{(\ell+3)!}\,{}_2F_1(\ell+1,\ell+1;\ell+4;1-w)$. The integral over $w$ then gives, term by term, $\frac{(\ell+3)!^2}{(2\ell+7)!}\,{}_2F_1(\ell+1,\ell+1;2\ell+8;1)=120\,\frac{(\ell+3)!^2}{(\ell+6)!^2}$ by Gauss' theorem, and
+$384\cdot2\cdot120=92160$.\end{proof}
+
+\textbf{The one-loop term.} Let $c_1=\pi^2/960$ and $\rho_1(s',t')=c_1\frac{(s't')^2}{(s'+t')^3}$, and
+\[ M_1=\sum_{(s,t),(t,u),(u,s)}\int_0^\infty\!\!\!\int_0^\infty\!\rho_1(s',t')\Big[\frac1{(s'-s)(t'-t)}-\frac1{s't'}-\Big(\frac s{s'^2t'}+\frac t{s't'^2}\Big)1_{s'+t'>\mu}\Big]ds'dt'.\]
+The integrals converge, and the sum does not depend on $\mu$ because $s+t+u=0$; so $M_1$ is homogeneous of degree one. This is the sum of the three massless box integrals in ten dimensions \cite{GSB}, whose double spectral function is $\propto(st)^2/(s+t)^3$. The constant is fixed by elastic unitarity: at $s+i0$
+\begin{equation}\label{one} \im M_1=\pi\int_0^\infty\rho_1(s,t')\Big[\frac1{t'-t}+\frac1{t'-u}\Big]dt',\qquad C_Gs^7[\im M_1]_\ell=\tfrac12(\tr_\ell)^2=:u_\ell ,\end{equation}
+by Lemma \ref{q}(iii), since $\big[\frac1{t'-t}+\frac1{t'-u}\big]_\ell=\frac4s\,q_\ell(1+\frac{2t'}s)$. In the forward direction $\im M_1(s,0)=\frac56\pi c_1s=\frac{\pi^3}{1152}s$, the value of \cite[(19)--(20)]{GMPV}; numerically $M_1$ agrees with the complete formula of \cite[Appendix B]{GPV} at complex momenta.
+A symmetric function with these properties is unique: the difference of two would be a symmetric linear polynomial, a multiple of $s+t+u=0$.
+
+\section{Building blocks}\label{blocks}
+\textbf{Entire functions with decay.} Let
+\[\Theta(z)=\int_0^\infty2r\,e^{-r^2-rz}dr,\qquad c(z)=(1-\Theta(z))^4,\qquad\chi(z)=1-(1-\Theta(z))^2,\qquad g(v)=(1+v)e^{-v}.\]
+They are entire and real, and $0<\Theta\le1$ on $[0,\infty)$. $\Theta(0)=1$, so $c=O(z^4)$, $\chi=1+O(z^2)$ and $g=1+O(v^2)$ at $0$. Rotating the contour gives $|\Theta^{(j)}(z)|\le C_j(1+|z|)^{-2-j}$ for $|\arg z|\le\frac{5\pi}8$, so there $c-1$ and $\chi$ are $O(|z|^{-2})$, with the corresponding bounds for derivatives. On the imaginary axis
+\begin{equation}\label{pos}\im\Theta(-i\omega)=\int_0^\infty\!2re^{-r^2}\sin(\omega r)\,dr=\tfrac{\sqrt\pi}2\,\omega\,e^{-\omega^2/4}>0\quad(\omega>0).\end{equation}
+
+\textbf{An energy variable that is symmetric in the three channels.} On $\cD$ let $a=\sqrt{-s}$, $b=\sqrt{-t}$, $c=\sqrt{-u}$ with positive real parts, $e_1=a+b+c$, $e_3=abc$, $J=e_3/e_1^3$, $v=(\frac1a+\frac1b+\frac1c)^{-1}$. As $a^2+b^2+c^2=0$ we have
+$ab+bc+ca=\frac12e_1^2$ and $v=2e_3/e_1^2$. Since $\re e_1>0$
+and $\re v>0$, $\ln e_1$ and $\ln v$ are analytic on $\cD$. $J$ is homogeneous of degree zero and bounded, because on the closure $e_1=0$ only at $s=t=u=0$. For $n\ge1$ let
+\[ P_n=\tfrac12\sum_{k=1}^n\frac{(8J)^k}k,\qquad \cE_n=\tfrac12e_1^2\,e^{-P_n},\qquad X_n=v^2e^{2P_n},\qquad\text{so that }\ \cE_n^2X_n=e_3^2=-stu\ \text{ exactly.}\]
+$\cE_n$ and $X_n$ are symmetric and real and have analytic logarithms on $\cD$. The imaginary parts of $\ln\cE_n$ and $\ln X_n$ are bounded on $\cD$ by a constant that depends on $n$, because $J$ is bounded. This is what makes (A3) possible.
+
+\begin{lemma}\label{E} In the physical region let $E=\sqrt{(s^2+t^2+u^2)/2}=s\sqrt{1-y/4}$ and $X=stu/E^2=\frac{sy}{4-y}$. Then $\ln\cE_n=\ln E-\frac{i\pi}2+\epsilon_n$ and $\ln X_n=\ln X-2\epsilon_n$, where $\epsilon_n$ depends on $y$ only and $|\partial_y^k\epsilon_n|\le\eta_n\,y^{20-k}$ for $k\le16$, with $\eta_n\to0$ as $n\to\infty$.\end{lemma}
+\begin{proof} $a^2b^2+b^2c^2+c^2a^2=\frac14e_1^4-2e_1e_3$, so $e_1^4(1-8J)=-2(s^2+t^2+u^2)=-4E^2$. At $s+i0$: $a=-i\sqrt s$, $b=\sqrt s\sin\frac\theta2$, $c=\sqrt s\cos\frac\theta2$ for $\theta\in[0,\pi]$. With $\varrho=\sqrt y$ this gives
+$8J=-4i\varrho\,(\sqrt{1+\varrho}-i)^{-3}$, a smooth function of $\varrho\in[0,1]$, and $|8J|=4\varrho(2+\varrho)^{-3/2}\le4/3^{3/2}<0.77$. So $\frac12e_1^2(1-8J)^{1/2}$ is given by the convergent logarithmic series; its square is $-E^2$ and at $y\to0$ it is $-is$. Hence $\epsilon_n=\frac12\sum_{k>n}(8J)^k/k$. Since $|8J|\le\sqrt2\varrho$,
+each $(\varrho\partial_\varrho)^j\epsilon_n$ is at most $C_jn^{j}\,0.77^{\,n-40}\varrho^{40}$.\end{proof}
+
+\textbf{Gaussian averages.} Fix $\delta\in(0,1]$ and let $\gamma(h)=(2\pi\delta^2)^{-1/2}e^{-h^2/2\delta^2}$. For a function $H(\cE,X)$ that is bounded and continuous for $\re\cE\ge0$, $\cE\ne0$, $X>0$, analytic in $\cE$ for $\re\cE>0$ and real for $\cE>0$, define for all complex $y_1,y_2$
+\begin{equation}\label{S}\cS H(y_1,y_2)=\int_{\mathbb R^2}\gamma(\eta_1-y_1)\,\gamma(\eta_2-y_2)\,H(e^{\eta_1},e^{\eta_2})\,d\eta_1d\eta_2 .\end{equation}
+\begin{lemma}\label{av} (a) $\cS H$ is entire, real for real arguments, and $\cS1=1$. If $|H(\cE,X)|\le K\cE^{p}X^{q}$ for all $\cE,X>0$, with real $p,q$, then
+$|\cS H(y_1,y_2)|\le C_{p,q}K\exp\big(\frac{(\im y_1)^2+(\im y_2)^2}{2\delta^2}\big)\,|e^{y_1}|^{p}\,|e^{y_2}|^{q}$. (b) For real $y_1,y_2$ and complex $\epsilon',\epsilon''$
+\[\cS H(y_1-\tfrac{i\pi}2+\epsilon',\,y_2+\epsilon'')=\int_{\mathbb R^2}\gamma(h_1-\epsilon')\,\gamma(h_2-\epsilon'')\,H(-ie^{y_1+h_1},e^{y_2+h_2})\,dh_1dh_2 .\]\end{lemma}
+\begin{proof} (a) $|\gamma(\eta-y)|=\gamma(\eta-\re y)\,e^{(\im y)^2/2\delta^2}$ and $\int\gamma(\eta-m)e^{p\eta}d\eta=e^{pm+p^2\delta^2/2}$. (b) Move the contour of $\eta_1$ to $\mathbb R-\frac{i\pi}2$. In the strip $\cE=e^{\eta_1}$ has $\re\cE>0$, where $H$ is analytic and bounded, and $\gamma$ decays at the ends.\end{proof}
+So $\cS H(\ln\cE_n,\ln X_n)$ is a symmetric analytic function on $\cD$ with power bounds, and in the physical region it is, up to an error that vanishes as $n\to\infty$, an average over scales of the values $H(-iE,X)$.
+
+\textbf{A measure.} Let $d\varpi(\nu)=\sum_{i=1}^3w_i\delta_{\nu_i}+1_{\nu>\nu_0}d\nu$, where $(\nu_i,w_i)$ is the three-point Gauss rule on $[0,\nu_0]$; $w_i>0$ and $\nu_i\ge0.11\nu_0$. The moments of order $0,\dots,5$ of the first part agree with those of $d\nu$ on $[0,\nu_0]$, so
+\begin{equation}\label{mom}\int d\varpi(\nu)e^{-\nu X}=\frac1X+\nu_0\varphi(\nu_0X),\end{equation}
+where $\varphi$ is entire and, for $v>0$, $|\varphi^{(k)}(v)|\le C_k\min(1,v^{6-k})$ for $k\le6$ and $|\varphi^{(k)}(v)|\le C_k$ for $k>6$.
+
+\section{The amplitudes}
+Let $\psi:[0,\infty)\to[0,1]$ be smooth, $\psi=1$ on $[0,1]$, $\psi=0$ on $[2,\infty)$, and $\Xi(r)=(1+Br)\psi(r/R)$. Put $\rho(s',t')=\rho_1(s',t')\,\Xi(\nu_0(s'+t'))\ge0$ and
+\begin{align}
+Q(\cE,X)&=X\int d\varpi(\nu)\,e^{-\nu X}\,\Theta\big(L\nu^{-3}\cE\,c(\nu_0\cE)\big),\qquad G(\cE,X)=g(\kappa\nu_0X)\,\chi(\nu_0\cE/\sigma_c),\label{Q}\\
+N(s,t,u)&=\sum_{(s,t),(t,u),(u,s)}\int_0^\infty\!\!\!\int_0^\infty\frac{\rho(s',t')\,ds'dt'}{(s'-s)(t'-t)},\label{N}\\
+M&=\frac1{stu}\,\cS Q(\ln\cE_n,\ln X_n)+N(s,t,u)\;\cS G(\ln\cE_n,\ln X_n).\label{M}
+\end{align}
+The parameters are positive and are chosen in the order
+\begin{equation}\label{order} S\ \to\ L\ \to\ R\ \to\ B\ \to\ \kappa\ \to\ \sigma_c\ \to\ \nu_0\ \to\ n ,\end{equation}
+each depending only on those before it (and on $\delta$, which is fixed); only $\nu_0$ and $n$ vary afterwards. $S$ is a threshold in $s\nu_0$ used in the proof.
+
+\begin{theorem}\label{main} For suitable $L,R,B,\kappa,\sigma_c$, for every sufficiently large $\nu_0$ and every $n\ge n(\nu_0)$, the function \eqref{M} satisfies (A1)--(A5), with
+\[\alpha=\frac{\pi^2}{1920\,\nu_0}\int_0^\infty\Xi(r)\,dr .\]
+So for every $\varepsilon>0$ there are functions satisfying (A1)--(A5) with $0<\alpha<\varepsilon$.\end{theorem}
+These functions also satisfy the forward sum rule \eqref{fsr} from which \cite[(7)--(8)]{GPV} derive $\alpha\ge0$. So under (A1)--(A5) and the sum rule the infimum of $\alpha$ is exactly $0$.
+
+The roles are as follows. The first term of \eqref{M} contains the graviton pole, is small in the physical region when $X\gg1/\nu_0$, and absorbs enough for unitarity when $s\nu_0\ge S$. Below that energy its absorption has no definite sign. $N$ is the one-loop amplitude with its double spectral function cut off at $1/\nu_0$ and enhanced; its absorption is positive in every partial wave.
+
+\begin{lemma}\label{arg} There are $S_0\ge1$ and $\nu_1(L)$ such that for $\nu_0\ge\nu_1(L)$, $\re\cE\ge0$ and $\nu\ge0.11\nu_0$ the number $z=L\nu^{-3}\cE\,c(\nu_0\cE)$ satisfies: if $\nu_0|\cE|\ge S_0$, then $|\arg z|\le\frac{5\pi}8$ and $\frac12\le|c(\nu_0\cE)|\le2$; if $\nu_0|\cE|\le S_0$, then $|z|\le1$. In both cases
+$|\Theta(z)|\le C\min(1,|L\nu^{-3}\cE|^{-2})$. $Q$ and $G$ satisfy the assumptions of \eqref{S}.\end{lemma}
+\begin{proof} The first case holds because $c-1=O(|z|^{-2})$ in the closed right half plane. In the second, $|z|\le C L\nu_0^{-4}$ with $C$ depending on $S_0$, and $L\nu^{-3}|\cE|$ is also at most $1$. Finally $X\int d\varpi\,e^{-\nu X}=1+\nu_0X\varphi(\nu_0X)$ is bounded for $X>0$.\end{proof}
+
+\subsection*{Proof of (A1), (A2), (A3), (A5)}
+Write $Q_n=\cS Q(\ln\cE_n,\ln X_n)$ and $G_n=\cS G(\ln\cE_n,\ln X_n)$. In this subsection constants $C_n$ may depend on all parameters.
+
+\textbf{(A1).} $Q_n,G_n$ are analytic, symmetric and real on $\cD$ by Lemma \ref{av}(a), and continuous up to the boundary where $s,t,u\ne0$. $N$ is analytic on $\cD$. Its boundary values are continuous and it is bounded, because $\rho$, extended by zero, has compact support, has Lipschitz first derivatives away from the origin, and is $O(s'+t')$ there.
+
+\textbf{(A3).} $|Q_n|,|G_n|\le C_n$ by Lemma \ref{av}(a) with $p=q=0$, since $\im\ln\cE_n$ and $\im\ln X_n$ are bounded. This is the first half. For the second, Lemma \ref{arg} gives for $\cE,X>0$
+\[0<Q\le C_n\,\cE^{-2}X\int d\varpi(\nu)\,\nu^6e^{-\nu X}\le C_n\,\cE^{-2}(1+X^{-6}),\qquad|G|\le C_n\,\cE^{-2},\]
+so $|Q_n|\le C_n|\cE_n|^{-2}(1+|X_n|^{-6})$ and $|G_n|\le C_n|\cE_n|^{-2}$. Let $t$ stay in a compact set $K\subset\mathbb C\setminus[0,\infty)$ and $|s|\to\infty$. Then $(a+c)^2=t+2ac$ with $|ac|\sim|s|$, so $|e_1|^2\sim2|s|$, $J\to0$, $|\cE_n|\sim|s|$ and $X_n\to-t$, uniformly. Hence $Q_n/(stu)=O(|s|^{-4})$. Since $\rho$ has compact support $N=O(|s|^{-1})$, and $NG_n=O(|s|^{-3})$. So $s^2M\to0$.
+
+\textbf{(A2), (A5).} For $\cE,X>0$, by \eqref{mom},
+\begin{equation}\label{split}Q-1=\nu_0X\,\varphi(\nu_0X)-X\int d\varpi(\nu)\,e^{-\nu X}\big(1-\Theta(L\nu^{-3}\cE c(\nu_0\cE))\big),\end{equation}
+and this is at most $C_n(X^7+X\cE^5)$, because $0\le1-\Theta(z)\le z$, $0\le c(z)\le Cz^4$ and $\int d\varpi\,\nu^{-3}<\infty$. Also $|G-1|\le C(X^2+\cE^2)$ with $C$ depending on the parameters. As $\cS1=1$, Lemma \ref{av}(a) and $stu=-\cE_n^2X_n$ give
+\[\Big|\frac{Q_n-1}{stu}\Big|\le C_n\big(|X_n|^6|\cE_n|^{-2}+|\cE_n|^3\big),\qquad|G_n-1|\le C_n\big(|X_n|^2+|\cE_n|^2\big).\]
+At $s\to0$ with $t\ne0$ fixed, $J\to0$, $X_n\to0$ and $\cE_n$ has a finite non-zero limit: everything is bounded. Let $\epsilon=|s|+|t|\to0$. Then $|\cE_n|$ and $|X_n|$ are $O(\epsilon)$ and $X_n/\cE_n$ is bounded, since $v^2/e_1^2=4J^2$; so the first expression is $O(\epsilon^3)$ and the second $O(\epsilon^2)$.
+Finally $N-N(0)-M_1$ is the integral in the definition of $M_1$ with the extra weight $\Xi-1$, which is $O(\min(r,1))$ in $r=\nu_0(s'+t')$. Cut it into dyadic shells $\nu_0^{-1}r\sim2^j\epsilon$. Rescaled to unit size each density has Lipschitz first derivatives, so its Cauchy transform is bounded up to the boundary and its second-order Taylor remainder has at most
+a logarithm. The shells add up to $O(\epsilon^2\ln^2\frac1\epsilon)$. This proves (A2) and (A5) with $\alpha=N(0)$. With $s'=ar/\nu_0$, $t'=(1-a)r/\nu_0$,
+\[\alpha=3\int\!\!\int\frac{\rho}{s't'}ds'dt'=\frac{3c_1}{\nu_0}\int_0^1a(1-a)da\int_0^\infty\Xi(r)dr=\frac{c_1}{2\nu_0}\int_0^\infty\Xi(r)\,dr.\]
+
+\textbf{The forward sum rule.} For the functions \eqref{M}
+\begin{equation}\label{fsr}\alpha=\frac2\pi\int_0^\infty\frac{ds}s\,\im M(s,0).\end{equation}
+Let $t\to0$ at fixed $s$ with $\im s\ge0$. Then $X_n\to0$, $\cE_n\to-is$, and $(Q-1)/X$ is $O(1+\cE^{1/3})$ with a limit at $X=0$; so $m(s)=\lim(M-\frac1{stu})$ exists, is analytic for $\im s>0$ and continuous for $\im s\ge0$. By symmetry and reality $m(-s^*)=m(s)^*$. Since $\int d\varpi(\nu)|1-\Theta(L\nu^{-3}\cE c)|=O(|\cE|^{1/3})$ we have
+$m=O(|s|^{-5/3})$ at infinity, and $m(0)=\alpha$. Cauchy's formula on the real axis gives \eqref{fsr}, because $\frac1{stu}$ is real there.
+
+\section{Unitarity}\label{uni}
+Write $\sigma=s\nu_0$. $C,c$ are positive constants that depend on nothing but $\delta$; other dependence is shown by a subscript. $f\lesssim g$ means $f\le Cg$.
+
+\begin{lemma}\label{pw} Let $p\ge1$ and let $f$ be a function of $y\in(0,1]$. (a) If $|\partial_y^kf|\le A\,p^k(1+py)^{-20}$ for $0\le k\le16$, then $|f_\ell|\le CA\,p^{-4}(1+\ell^2/p)^{-8}$.
+(b) If $|f|\le A(1+py)^{-20}$ and $|\partial_y^kf|\le A\,p^k(py)^{-\max(1,k-2)}(1+py)^{-20}$ for $1\le k\le16$, then $|f_\ell|\le CA\,p^{-4}(1+\ell^2/p)^{-6}$.\end{lemma}
+\begin{proof} Here $dx=dy/2\sqrt{1-y}$ on each half, and $(1-x^2)^3=y^3$. For $\ell^2\le p$ both bounds follow from $|f|\le A(1+py)^{-20}$. The operator $\cL=(1-x^2)^{-3}\partial_x(1-x^2)^4\partial_x=4y(1-y)\partial_y^2+(16-18y)\partial_y$ is symmetric for the weight and $\cL G_\ell=-\ell(\ell+7)G_\ell$, so
+$|f_\ell|\le\ell^{-2j}|[\cL^jf]_\ell|$; the boundary terms vanish because $y^4|\partial_y\cL^if|\to0$ in all cases used. $\cL^j$ is a sum of $P(y)\partial_y^k$, $1\le k\le2j$, with polynomials $P=O(y^{\max(k-j,0)})$. (a) $|\cL^8f|\lesssim Ap^8(1+py)^{-12}$, which integrates to $Ap^{8-4}$.
+(b) $h=\cL^3f$ satisfies $|(y\partial_y)^ih|\lesssim Ap^2y^{-1}$ for $i\le8$. Split $h=h_1+h_2$ smoothly at $y\sim\ell^{-2}$. The part $h_1$, $y\lesssim\ell^{-2}$, gives $\int y^3|h_1|\,dy\lesssim Ap^2\ell^{-6}$; for $h_2$ use $\cL^4$ once more: $\ell^{-8}\int_{\ell^{-2}}y^3Ap^2y^{-5}dy\lesssim Ap^2\ell^{-6}$. So
+$|f_\ell|\lesssim\ell^{-6}Ap^2\ell^{-6}=Ap^{-4}(\ell^2/p)^{-6}$.\end{proof}
+
+\textbf{The second factor.} Let $\hat g(v)=\int\gamma(h)g(e^hv)dh$ and $\hat\chi(w)=\int\gamma(h)\chi(-ie^hw)dh$. By Lemma \ref{av}(b), $\cS G(\ln E-\frac{i\pi}2,\ln X)=\hat g(\kappa\nu_0X)\,\hat\chi(\nu_0E/\sigma_c)$. As $1+e^hv\ge e^{-|h|}(1+v)$, the function $\hat g$ and its derivatives are $O((1+v)^{-40})$; $\hat g=1+O(v^2)$ near $0$; and
+$\hat\chi=O(\min(1,w^{-2}))$, $\hat\chi-1=O(w^2)$, $\im\hat\chi=O(\min(w^2,w^{-2}))$, with the same bounds after applying powers of $w\partial_w$.
+
+\begin{lemma}\label{Nlem} Let $\hat N=\nu_0N$ at $s+i0$, a function of $(\sigma,y)$ that depends on $B,R$ only.
+(i) $\im\hat N$ vanishes for $\sigma\ge2R$, and $[\im N]_\ell\ge0$ for all $\ell$ and $s$. If $B\ge1$, $S\ge1$, $R=200S$, then $C_Gs^7[\im N]_\ell\ge(1+\frac12B\sigma)\,u_\ell$ for $\sigma\le S$.
+(ii) For $\sigma\le3R$, $\hat N$ satisfies the hypothesis of Lemma \ref{pw}(b) with $p=1$ and $A=C_{B,R}$, and $\im\hat N$ with $p=1$, $A=C_{B,R}\,\sigma$.
+(iii) For $\sigma\ge3R$ and $0<\kappa\le1$, $\hat N$ is real and $\hat N\,\hat g(\kappa\sigma\frac y{4-y})$ satisfies the hypothesis of Lemma \ref{pw}(b) with $p=\max(1,\kappa\sigma)$, $A=C_{\kappa,B,R}\,\sigma^{-2}$.\end{lemma}
+\begin{proof} (i) As in \eqref{one}, $C_Gs^7[\im N]_\ell=4\pi c_1C_Gs^8\int_0^\infty\frac{\tau^2}{(1+\tau)^3}\Xi(\sigma(1+\tau))q_\ell(1+2\tau)d\tau\ge0$, and $\Xi(\sigma(1+\tau))\ge(1+B\sigma)1_{\tau\le\tau_0}$, $\tau_0=\frac R\sigma-1\ge\frac R{2\sigma}$. By Lemma \ref{q}(i),
+$\int_{\tau_0}^\infty\frac{\tau^2}{(1+\tau)^{3}}q_\ell\le q_\ell(3)\int_{\tau_0}^\infty\frac{3\,d\tau}{2\tau^2}=\frac{3q_\ell(3)}{2\tau_0}$, while $\int_0^\infty\frac{\tau^2}{(1+\tau)^3}q_\ell\ge q_\ell(3)\int_0^1\frac{\tau^2d\tau}{(1+\tau)^3}\ge0.068\,q_\ell(3)$. So the integral is at least $(1+B\sigma)(1-\lambda)$ times its value for $\Xi=1$, with $\lambda=\frac{3}{2\cdot0.068\,\tau_0}\le\frac{45\sigma}R\le\frac{\sigma}{4S}$, and
+$\lambda(1+B\sigma)\le\frac\sigma4+\frac{B\sigma}4\le\frac12B\sigma$.
+
+(ii), (iii) Units $\nu_0=1$, $\sigma=s$; here $\lesssim$ may depend on $B,R$. Using $\frac1{(s'-t)(t'-u)}=\frac1{s'+t'+s}\big(\frac1{s'-t}+\frac1{t'-u}\big)$ and the symmetry of $\rho$,
+\[ N=\int_0^{2R}\!\!\cA(s,t')\,\frac{2t'+s}{t'(t'+s)+\frac14s^2y}\,dt',\qquad\cA(s,t')=\int_0^{2R}\!\!\rho(s',t')\Big[\frac1{s'-s-i0}+\frac1{s'+s+t'}\Big]ds'.\]
+Claim: for $s\le3R$, $|\cA|\lesssim\frac{t'^2}{s+t'}$. Write $\rho=c_1t'^2b(s')$, $b=\frac{s'^2\Xi}{(s'+t')^3}$. On $|s'-s|\le\frac s2$ the principal value is at most $s\sup|b'|$, which is $\lesssim\frac1s$ for $t'\le s$ and $\lesssim s^2/t'^3$ for $t'>s$, and the imaginary part is $\pi b(s)$. For $s'\le\frac s2$ and $t'\le s$ the bracket is $O((s'+t')/s^2)$. The remaining parts are absolutely
+convergent and are $\lesssim1/\max(s,t')$. This proves the claim. Now $\partial_y^k$ acts on the explicit denominator only. The part $t'=s\tau\le s$ gives $|\partial_y^kN|\lesssim s\int_0^1\tau^2(\tau+\frac y4)^{-k-1}d\tau$, which is $O(s)$ for $k\le1$ and $O(s\,y^{-\max(1,k-2)})$ for $k\ge2$. The part $t'\ge s$ gives $\int_s^{2R}(s/t')^{2k}dt'$, which is $O(1)$ for $k=0$ and $O(s)$ for $k\ge1$. For $\im N$ replace $\cA$ by $\pi\rho(s,t')\lesssim s^2t'^2(s+t')^{-3}$;
+the last integral is then $O(s)$ also for $k=0$. For $s\ge3R$ the bracket in $\cA$ is $\frac{2s'+t'}{(s'-s)(s'+s+t')}$, so $|\cA|\lesssim s^{-2}t'^2$ and
+\[|\partial_y^kN|\lesssim s^{-2}s^k\int_0^{2R}t'^2\big(t'+\tfrac{sy}4\big)^{-k-1}dt'\lesssim s^{-2}s^k(sy)^{-\max(1,k-2)}\quad(k\ge1),\qquad|N|\lesssim s^{-2}.\]
+Multiplication by $\hat g(\kappa s\frac y{4-y})$, whose $k$-th derivative is $\lesssim(\kappa s)^k(1+\kappa sy)^{-40}$, gives (iii).\end{proof}
+
+\textbf{The first term at $n=\infty$.} Let $\langle\cdot\rangle$ be the integral over $h=(h_1,h_2)$ with weight $\gamma(h_1)\gamma(h_2)$. By Lemma \ref{av}(b) and $stu=E^2X$, the first term of \eqref{M} with $\epsilon_n$ replaced by $0$ is
+\begin{equation}\label{F}\frac1{E^2}\Big\langle e^{h_2}\int d\varpi(\nu)\,e^{-\nu e^{h_2}X}\,\Theta(z_h)\Big\rangle,\qquad z_h=-iL\nu^{-3}e^{h_1}E\;c(-i\nu_0e^{h_1}E).\end{equation}
+Let $a^F_\ell$ be its partial waves. Factors $e^{C|h|}$ are harmless, since $\langle e^{C|h|}\rangle<\infty$. For $p>0$, $p_1=\max(1,p)$ and $P=\max(1,e^{h_2}p)$ we use the elementary bound
+\begin{equation}\label{P} P^{-4}(1+\ell^2/P)^{-8}\le e^{4|h_2|}\,p_1^{-4}(1+\ell^2/p_1)^{-8}.\end{equation}
+
+\begin{lemma}\label{Flem} Let $\nu_*=\max(\nu_0,\ell^2/s)$ and $\omega_*=Ls\nu_*^{-3}$. There are $S\ge1$ and $C_2,c_2>0$ such that for all $L\ge1$, $\nu_0\ge\nu_1(L)$, $\sigma\ge S$ and even $\ell$
+\[|a^F_\ell|\le\frac{C_2}L\min(1,\omega_*),\qquad\im a^F_\ell\ge\frac{c_2}L\min(1,\omega_*)^2.\]\end{lemma}
+\begin{proof} Let $p=\nu s$, $\bom=Ls\nu^{-3}$. Then $a^F_\ell=C_Gs^5\langle e^{h_2}\int d\varpi(\nu)[f_{\nu,h}]_\ell\rangle$ with $f_{\nu,h}=(1-\frac y4)^{-1}\exp(-\frac{e^{h_2}py}{4-y})\,\Theta(z_h)$. Take $S\ge10$; then $p\ge1$ on the support of $\varpi$. By Lemma \ref{arg}, applied to $\cE=-ie^{h_1}E$, and its analogue for $y$-derivatives (each $\partial_y$ acts on functions of $E=s\sqrt{1-y/4}$
+and costs a constant), for $k\le16$
+\begin{equation}\label{TH}|\partial_y^k\Theta(z_h)|\lesssim\min(1,(e^{h_1}\bom)^{-2}),\qquad|\partial_y^k\im\Theta(z_h)|\lesssim\min\big(e^{h_1}\bom,(e^{h_1}\bom)^{-2}\big);\end{equation}
+for $e^{h_1}\sigma\le S_0$ the second bound holds because $|z_h|\lesssim e^{h_1}\bom\le1$. So Lemma \ref{pw}(a) applies with $P=\max(1,e^{h_2}p)$. By \eqref{P} and $s^5\nu^{-4}s^{-4}=\bom/L\nu$,
+\[|a^F_\ell|\lesssim\frac1L\int\frac{d\varpi(\nu)}\nu\min(\bom,\bom^{-1})\Big(1+\frac{\ell^2}{s\nu}\Big)^{-8}\lesssim\frac1L\min(1,\omega_*),\]
+because $\bom=\omega_*(\nu_*/\nu)^3$; the region $\nu<\nu_*$ is controlled by the last factor.
+
+For the imaginary part compare $\im f_{\nu,h}$ with $\im\Theta(-ie^{h_1}\bom)\exp(-\frac14e^{h_2}py)$. Suppose first that $e^{h_1}\sigma\ge S_0$ and $e^{h_2}p\ge1$. Replacing $c$ by $1$ costs $O((e^{h_1}\sigma)^{-2})$. Replacing $\sqrt{1-y/4}$ by $1$ costs a factor $O(y)$, and replacing $\frac{y}{4-y}$ by $\frac y4$ in the exponent a factor $O(e^{h_2}py^2)$; against the exponential both are $O(1/e^{h_2}p)$. So the
+difference satisfies the hypothesis of Lemma \ref{pw}(a) with
+\[A\lesssim e^{C|h|}(p^{-1}+\sigma^{-2})\min(\bom,\bom^{-2}).\]
+In the other cases this is true as well, because each of the two functions is bounded by $\min(\bom,\bom^{-2})e^{C|h|}$ according to \eqref{TH} and \eqref{pos}, and $e^{h_2}p<1$ or $e^{h_1}\sigma<S_0$ means that $1\lesssim e^{C|h|}(p^{-1}+\sigma^{-2})$. Since $p\ge0.11\sigma$, the differences contribute to $a^F_\ell$ at most
+\[\frac{C}{\sigma L}\int\frac{d\varpi(\nu)}\nu\min(\bom^2,\bom^{-1})\Big(1+\frac{\ell^2}{s\nu}\Big)^{-8}\lesssim\frac1{\sigma L}\min(1,\omega_*)^2 .\]
+The main term is non-negative for every $\nu,h$ and $\ell$, by \eqref{pos} and because $e^{-qy/4}=e^{-q/4}\sum_k\frac{(qx^2/4)^k}{k!}$ has only non-negative partial waves for $q\ge0$. For $|h|\le1$, $q=e^{h_2}p$ and $\ell^2\le c_3p$, $c_3$ small, $[e^{-qy/4}]_\ell\ge cp^{-4}$, because $|G_\ell(x)-1|\le\frac{\ell(\ell+7)}8(1-|x|)\le\ell^2y$ for even $\ell$. So the main term is at least
+$\frac cL\int_{\nu\ge\nu_*/c_3}\frac{d\nu}\nu\bom^2e^{-2\bom^2}\ge\frac{c}L\min(1,\omega_*)^2$. Take $S$ large.\end{proof}
+
+\subsection*{Proof of (A4)}
+$S$, $C_2$, $c_2$ are those of Lemma \ref{Flem}. Fix $L\ge1$ with $C_2^2/L\le\frac18c_2$ and $R=200S$. First take $n=\infty$, that is, $\epsilon_n=0$. Let $a^N_\ell$ be the partial waves of the second term of \eqref{M}. All bounds are uniform in $\ell$ and $s$; $\tr_\ell$ is comparable to $s^4(1+\ell)^{-6}$.
+
+\textbf{Low energy, $\sigma\le S$.} By \eqref{split}, $a^F_\ell-\tr_\ell$ has two parts. The first comes from $\frac{\nu_0}{E^2}\hat\varphi(\nu_0X)$ with $\hat\varphi(v)=\langle e^{h_2}\varphi(e^{h_2}v)\rangle$. It is real, $\hat\varphi$ satisfies the bounds in \eqref{mom}, and by Lemma \ref{pw}(a) with $p=1$ this part is $\lesssim_S s^5\nu_0\sigma^6(1+\ell)^{-12}=s^4\sigma^7(1+\ell)^{-12}$. The second is \eqref{F} with $\Theta(z_h)-1$ in place of $\Theta(z_h)$. As
+$|c(w)|\lesssim\min(1,|w|^4)$ for $\re w\ge0$, all $\partial_y^k(\Theta(z_h)-1)$ are $\lesssim Ls\nu^{-3}\sigma^4e^{C|h|}$. Lemma \ref{pw}(a) with $P=\max(1,e^{h_2}\nu s)$, \eqref{P} with $p_1=\max(1,\nu s)$, and
+\[\int d\varpi(\nu)\,\nu^{-3}p_1^{-4}\Big(1+\frac{\ell^2}{p_1}\Big)^{-8}\lesssim_S\nu_0^{-2}(1+\ell)^{-12}\]
+bound it by $C_SL\,s^6\sigma^4\nu_0^{-2}(1+\ell)^{-12}=C_SL\,s^8\sigma^2(1+\ell)^{-12}\lesssim_SL\,\sigma\,u_\ell$.
+
+On the physical region $\hat g\,\re\hat\chi-1$ and $\im\hat\chi$, with arguments $\kappa\nu_0X$ and $\nu_0E/\sigma_c$, are smooth in $y$ and $O((\kappa^2+\sigma_c^{-2})\sigma^2)$ and $O(\sigma^2/\sigma_c^2)$. With $\nu_0^{-1}s^7=s^8/\sigma$ and Lemma \ref{Nlem}(i),(ii),
+\[\im a^N_\ell\ \ge\ (1+\tfrac12B\sigma)u_\ell-C_{B,R}\big(\kappa^2+\sigma_c^{-2}\big)\sigma\,u_\ell .\]
+Hence $\im a_\ell\ge(1+\frac14B\sigma)u_\ell$ if $B\ge C_SL$ and then $\kappa,\sigma_c^{-1}$ are small. Moreover $|a^N_\ell|\lesssim_{B,R}s^7\nu_0^{-1}(1+\ell)^{-12}=s^4\sigma^3\nu_0^{-4}(1+\ell)^{-12}$. Therefore
+\[|a_\ell|^2\le(\tr_\ell)^2\big(1+C_S\sigma+C_{B,R,L}\,\nu_0^{-4}\sigma\big)\le(\tr_\ell)^2\big(1+\tfrac18B\sigma\big)\le2\im a_\ell-\tfrac18B\sigma(\tr_\ell)^2,\]
+if $B\ge16C_S$ and $\nu_0$ is large.
+
+\textbf{High energy, $\sigma\ge S$.} Let $m=\min(1,\omega_*)$. We show
+\begin{equation}\label{hi}\im a^N_\ell\ge-\frac{c_2}{4L}m^2,\qquad|a^N_\ell|^2\le\frac{c_2}{8L}m^2 .\end{equation}
+With Lemma \ref{Flem} and $|a_\ell|^2\le2|a^F_\ell|^2+2|a^N_\ell|^2$ this gives $2\im a_\ell-|a_\ell|^2\ge\frac{c_2}Lm^2\big(2-\frac12-\frac14-\frac14\big)=\frac{c_2}Lm^2>0$.
+Since $\nu_*\le\nu_0(1+\ell^2/\sigma)$, if $\omega_*\le1$ then
+\begin{equation}\label{lowm}\frac{m^2}L\ \ge\ L\,\sigma^2\nu_0^{-8}\Big(1+\frac{\ell^2}\sigma\Big)^{-6}.\end{equation}
+For $\sigma\ge3R$, Lemma \ref{Nlem}(iii), Lemma \ref{pw}(b) and the bounds on $\hat\chi$ give
+\[|a^N_\ell|\le C_{\kappa,B,R}\,\sigma\nu_0^{-8}\Big(1+\frac{\ell^2}\sigma\Big)^{-6}\min\Big(1,\frac{\sigma_c^2}{\sigma^2}\Big),\qquad|\im a^N_\ell|\le C_{\kappa,B,R}\,\sigma\nu_0^{-8}\Big(1+\frac{\ell^2}\sigma\Big)^{-6}\min\Big(\frac{\sigma^2}{\sigma_c^2},\frac{\sigma_c^2}{\sigma^2}\Big),\]
+using $\nu_0^{-1}s^7\sigma^{-2}\sigma^{-4}=\sigma\nu_0^{-8}$. If $\omega_*\le1$, comparison with \eqref{lowm} gives for the imaginary part the ratio $C_{\kappa,B,R}\,\sigma^{-1}\min(\cdot,\cdot)\le C_{\kappa,B,R}/\sigma_c$, small by the choice of $\sigma_c$, and for the square a ratio $O(\nu_0^{-8})$. If $\omega_*>1$ then $m=1$ and
+$|a^N_\ell|\le C_{\kappa,B,R}\,\sigma_c\nu_0^{-8}$ is small for large $\nu_0$.
+For $S\le\sigma\le3R$ we have $\omega_*\le1$ if $\nu_0$ is large. There $\im N$ has non-negative partial waves, and by Lemma \ref{Nlem}(ii) the rest of $\im a^N_\ell$ is at least $-C_{B,R}(\kappa^2+\sigma_c^{-2})\nu_0^{-8}(1+\ell)^{-12}$, while $|a^N_\ell|\le C_{B,R}\nu_0^{-8}(1+\ell)^{-12}$; compare with \eqref{lowm} again. This proves \eqref{hi}.
+
+\textbf{Finite $n$.} So far $2\im a_\ell-|a_\ell|^2\ge\mu_\ell(s)$ with $\mu_\ell=c\,\sigma s^8(1+\ell)^{-12}$ for $\sigma\le S$ and $\mu_\ell=\frac{c_2}Lm^2$ for $\sigma\ge S$. Fix $\nu_0$ and all other parameters; constants may now depend on them. Since $a_\ell$ is bounded, it suffices that passing from $\epsilon_n=0$ to the true $\epsilon_n$ changes $a_\ell$ by at most $C\eta_n\mu_\ell$, and then $n$ is taken large.
+By Lemmas \ref{E} and \ref{av}(b) the change consists in replacing the weight $\gamma(h_1)\gamma(h_2)$ by $\gamma(h_1-\epsilon_n)\gamma(h_2+2\epsilon_n)$; the prefactor $1/(stu)$ is exact. The difference of the weights is $\epsilon_n(y)$ times a function that is, with its $y$-derivatives, $\lesssim e^{C|h|}\gamma(h_1)\gamma(h_2)$ when $|\epsilon_n|\le1$. If $f$ satisfies the hypothesis of Lemma \ref{pw}(a) with $(1+py)^{-40}$ on the right, then $\epsilon_nf$
+satisfies that hypothesis with $A$ replaced by $C\eta_nAp^{-20}$. So for $\sigma\ge S$ the change in $a^F_\ell$ is
+\[\lesssim\eta_ns^5\int d\varpi(\nu)(\nu s)^{-24}\Big(1+\frac{\ell^2}{\nu s}\Big)^{-8}\lesssim\eta_n\,\nu_0^{-4}\sigma^{-19}\Big(1+\frac{\ell^2}\sigma\Big)^{-8}\]
+and that in $a^N_\ell$ is at most $C\eta_n$ times the bounds on $|a^N_\ell|$ used above; all are $\le C\eta_n\mu_\ell$ with $C$ independent of $\ell$ and $s$, by \eqref{lowm}. For $\sigma\le S$ the change does not see constants, because both weights have integral one; so $Q$ may be replaced by $Q-1$, that is \eqref{split}, and $G$ by $G-1=O(\sigma^2)$. The changes are $\lesssim\eta_n$ times
+$s^4\sigma^7(1+\ell)^{-12}=\nu_0^4s^8\sigma^3(1+\ell)^{-12}$, $s^8\sigma^2(1+\ell)^{-12}$ and $s^7\nu_0^{-1}\sigma^2(1+\ell)^{-12}=s^8\sigma(1+\ell)^{-12}$. All are $\le C\eta_n\mu_\ell$. This proves (A4) for $n\ge n(\nu_0)$, and Theorem \ref{main}.\hfill$\square$
+
+\section{What would give a positive bound}\label{cond}
+The proof shows what is missing: (A5) holds with an error that is small only at very low energy. If graviton exchange is trusted up to a fixed energy $s_0$, even in the spin-0 wave alone, a bound follows at once.
+\begin{proposition}\label{low0} Let $M$ satisfy (A4) and the forward sum rule \eqref{fsr}. Suppose that for some $s_0>0$, $\lambda\in[0,1)$ and all $s<s_0$, $|a_0(s)|\ge(1-\lambda)\,\tr_0(s)$. Then
+\[\alpha\ \ge\ \frac{7\pi^2}{4320}\,(1-\lambda)^2\,s_0\ =\ 0.01599\,(1-\lambda)^2s_0 .\]
+If this holds for all even $\ell$, the constant is $\frac{\pi^2}{576}=0.01713$.\end{proposition}
+\begin{proof} $\im a_\ell\ge\frac12|a_\ell|^2\ge(1-\lambda)^2u_\ell$ for $s<s_0$. $\im M(s,0)$ is a sum of the $\im a_\ell\ge0$ with positive coefficients, and by \eqref{one} the values $u_\ell$ add up to $\frac{\pi^3}{1152}s$, of which spin $0$ contributes $\frac{u_0}{C_Gs^7\cdot32/35}=\frac{7\pi^3}{8640}s$, a fraction $\frac{14}{15}$.\end{proof}
+For a general $M$ the sum rule is the forward limit of a fixed-$t$ dispersion relation \cite[(7)]{GPV}, and here it is an assumption. The hypothesis cannot hold far: $|a_\ell|\le2$ by (A4), and $\tr_0=\pi^3s^4/2880$ reaches $2$ at $s=3.69$. With this $s_0$ and $\lambda=0$ the
+proposition gives $0.059$, which is below the values $0.12$--$0.14$ of the bootstrap and of string theory. A model estimate of this kind, with inelasticity from black holes, is discussed in \cite{GMPV}. For our functions the hypothesis fails above some $s_0\sim1/\nu_0$, in agreement with $\alpha\sim1/\nu_0$.
+
+\section{A numerical illustration}\label{num}
+Theorem \ref{main} shows that constants exist; it does not compute them. As an illustration, not part of the proof, two separately written programs evaluated the partial waves in double precision, with $n=\infty$, $\delta=\frac15$, $L=400$, $B=10^7$, $\Xi(r)=(1+Br)(1-r^2/60^2)^4$ on $[0,60]$, $\kappa=0.005$, $\sigma_c=10^{20}$, so that $\alpha=1.85\cdot10^7/\nu_0$. Let $\mathcal R=2\im a_\ell/|a_\ell|^2$; unitarity is $\mathcal R\ge1$.
+One program works in the limit $\nu_0\to\infty$ and finds $\mathcal R\ge62.7$ at fixed $s\nu_0$, on 50 energies with $10^{-3}\le s\nu_0\le3\cdot10^{22}$, and $\mathcal R\ge7.87$ at fixed $s/\nu_0^3$. The other works at $\nu_0=10^9$, where $\alpha=0.0185$, with all terms added, and finds the same two numbers; for $s\nu_0\to0$ the ratio tends to $1$ from above, as it must by (A5) ($1.11$ at $s\nu_0=10^{-8}$). For the first term of \eqref{M} alone $\mathcal R$ falls to about $-9\cdot10^6$ near $s\nu_0=1$, so $N$ is needed.
+These are samples in $s$ and $\ell$, limited by double precision to low spins at small $s\nu_0$, and not a certificate. No attempt was made to make the constants small.
+
+\section{What these functions are not, and what stays open}\label{open}
+\textbf{Not supergravity amplitudes.} (1) They follow the one-loop term only for $s\ll1/(B\nu_0)$; in the example this means $s\ll5\cdot10^{-15}\alpha$ in Planck units. (2) $2\im a_\ell-|a_\ell|^2$ starts at order $s^9$, while in supergravity ``unitarity is saturated at threshold up to
+two loops'' \cite{GMPV}: particle production starts later. (3) At fixed $s>2R/\nu_0$ the ratio $2\im a_\ell/|a_\ell|^2$ tends to a constant larger than $1$ as $\ell\to\infty$, about $6.7\cdot10^3$ in the example. So the elastic eikonal scattering expected at large impact parameter is not reproduced.
+(4) At unphysical momenta they are far from graviton exchange. For $s=u=-t/2$, on the edge of $\cD$, one has $8J=4$ and $P_n\approx\frac23\,4^n/n$, so the expansion (A5), though uniform in $\cD$, sets in there only below a scale that is doubly exponentially small in $n$, and the constant in (A3) is correspondingly large. No condition in Section \ref{ax} forbids any of this.
+
+\textbf{Open.} (a) Does the infimum stay zero if elastic unitarity is imposed at threshold up to the order at which production starts, or if the whole perturbative expansion is prescribed as an asymptotic series? (b) Up to which energy $s_0$, and with which error, does the
+low-energy expansion hold in a consistent theory? Together with Proposition \ref{low0} an answer gives a positive bound. (c) What is the infimum if $|stu\,M|$ is bounded in part of $\cD$ by a fixed constant, and which such bound has a physical justification? (d) What is the infimum if elastic eikonal scattering is imposed at large impact parameter, or full multi-particle unitarity? (e) The same questions in nine and eleven dimensions.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{GPV} A.~Guerrieri, J.~Penedones, P.~Vieira, Where is string theory?, Phys.\ Rev.\ Lett.\ 127 (2021) 081601, arXiv:2102.02847.
+\bibitem{GMPV} A.~Guerrieri, H.~Murali, J.~Penedones, P.~Vieira, Where is M-theory in the space of scattering amplitudes?, arXiv:2212.00151.
+\bibitem{HZ} K.~H\"aring, A.~Zhiboedov, The stringy S-matrix bootstrap: maximal spin and superpolynomial softness, arXiv:2311.13631.
+\bibitem{CMRS} S.~Caron-Huot, D.~Maz\'a\v c, L.~Rastelli, D.~Simmons-Duffin, Sharp boundaries for the swampland, arXiv:2102.08951.
+\bibitem{DS} D.~Das, A.~Sinha, Black hole scales in the gravitational S-matrix, arXiv:2612.06779.
+\bibitem{AGH} Armanini, Guerrieri and H\"aring, to appear, as announced in arXiv:2612.18881.
+\bibitem{GSB} M.~B.~Green, J.~H.~Schwarz, L.~Brink, $N=4$ Yang--Mills and $N=8$ supergravity as limits of string theories, Nucl.\ Phys.\ B 198 (1982) 474.
+\end{thebibliography}
+\end{document}

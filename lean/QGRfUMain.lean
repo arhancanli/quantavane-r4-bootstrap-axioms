@@ -207,7 +207,18 @@ theorem exists_small_R4_growth (ε : ℝ) (hε : 0 < ε) :
       ∀ l : ℕ, Even l → ∀ s : ℝ, 0 < s → ‖SMatrix F l s‖ ≤ 1 :=
   small_R4_growth_of_unitarity unitary_small ε hε
 
+/-- The same with the convergence of every partial-wave integral in the statement. -/
+theorem exists_small_R4_growth_int (ε : ℝ) (hε : 0 < ε) :
+    ∃ (M : ℂ → ℂ → ℂ → ℂ) (F : ℝ → ℝ → ℂ) (α : ℝ), 0 < α ∧ α < ε ∧ GrowthAmplitude M F α ∧
+      (∀ l : ℕ, ∀ s : ℝ, 0 < s → IntervalIntegrable
+        (fun x : ℝ => (((1 - x ^ 2) ^ 3 * G l x : ℝ) : ℂ) * F s x) volume (-1) 1) ∧
+      ∀ l : ℕ, Even l → ∀ s : ℝ, 0 < s → ‖SMatrix F l s‖ ≤ 1 := by
+  obtain ⟨Φ, a0, v, n, hΦ, hv, ha, hα, hI, hU⟩ := unitary_small ε hε
+  exact ⟨dampAmp n v Φ, dampPhys n v Φ, a0 * Real.exp (5 * v / 2), by positivity, hα,
+    damped_A123 hΦ hv n, hI, hU⟩
+
 end QGRf
 
 #print axioms QGRf.unitary_small
 #print axioms QGRf.exists_small_R4_growth
+#print axioms QGRf.exists_small_R4_growth_int

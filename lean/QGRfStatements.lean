@@ -4,7 +4,8 @@ import QGRfUMain
 
 This file repeats every definition from Mathlib notions only, so that the theorem `small_R4_growth` below can be
 read without any other file of the project.  Ten dimensions, maximal supergravity, `s + t + u = 0`, Planck units:
-the four-point amplitude is `T = 64 π⁷ s⁴ M` with `M = 1/(stu) + α + …` (this is where `π³/12288` comes from).  The physics is only in this sentence; the theorem is about `M`.
+the four-point amplitude is `T = 64 π⁷ s⁴ M` with `M = 1/(stu) + α + …` (this is where the constant
+`π³/12288 = (1/2) · 64 π⁷ / ((16 π)⁴ Γ(4))` in `S` comes from).  The physics is only in this sentence; the theorem is about `M`.
 
 * `Cut`      : the complex plane without the closed half line `[0,∞)`.
 * `Dom`      : pairs `(s,t)` with `s`, `t` and `u = -s-t` all in `Cut`.
@@ -12,8 +13,10 @@ the four-point amplitude is `T = 64 π⁷ s⁴ M` with `M = 1/(stu) + α + …` 
 * `wave`     : `∫_{-1}^{1} (1-x²)³ G_ℓ(x) f(x) dx`.
 * `S`        : `S_ℓ(s) = 1 + i (π³/12288) s⁷ ∫ (1-x²)³ G_ℓ(x) M(s+i0,x) dx`.
 
-NOT included: condition (A5) of the paper (the one-loop term of the low-energy expansion). The amplitude in the
-proof is not the amplitude of the paper and does not have that term. -/
+NOT included, compared with the conditions (A1) to (A5) of the paper:
+* in (A1), continuous boundary values outside the physical region (here: only `M(s+i0, t, u)` for `-s < t < 0`);
+* (A5), the one-loop term of the low-energy expansion. The amplitude in the proof is not the amplitude of the paper.
+  It does not satisfy (A5): its absorption at low energy is larger than the one-loop term (this remark is not proved here). -/
 
 open MeasureTheory Filter Topology
 
@@ -36,7 +39,8 @@ lemma geg_eq : ∀ (n : ℕ) (x : ℝ), Geg n x = QGRf.G n x
   | 1, _ => rfl
   | n + 2, x => by rw [Geg, QGRf.G, geg_eq (n + 1) x, geg_eq n x]
 
-/-- For every `ε > 0` there is an amplitude with `0 < α < ε` and all the listed properties; (A5) is not listed. -/
+/-- For every `ε > 0` there is an amplitude with `0 < α < ε` and all the listed properties. (A5), and boundary values outside the
+physical region, are not listed. -/
 theorem small_R4_growth (ε : ℝ) (hε : 0 < ε) :
     ∃ (M : ℂ → ℂ → ℂ → ℂ) (F : ℝ → ℝ → ℂ) (α : ℝ), 0 < α ∧ α < ε ∧
       -- crossing symmetry
@@ -58,10 +62,15 @@ theorem small_R4_growth (ε : ℝ) (hε : 0 < ε) :
       -- (A3), second half: `s² M → 0`, uniformly for `m ≤ |t| ≤ R`
       (∀ m R : ℝ, 0 < m → ∀ δ : ℝ, 0 < δ → ∃ S0 : ℝ, ∀ p ∈ Dom, m ≤ ‖p.2‖ → ‖p.2‖ ≤ R → S0 ≤ ‖p.1‖ →
         ‖p.1 ^ 2 * M p.1 p.2 (-p.1 - p.2)‖ ≤ δ) ∧
+      -- every partial-wave integral converges
+      (∀ l : ℕ, ∀ s : ℝ, 0 < s → IntervalIntegrable
+        (fun x : ℝ => (((1 - x ^ 2) ^ 3 * Geg l x : ℝ) : ℂ) * F s x) volume (-1) 1) ∧
       -- unitarity
       ∀ l : ℕ, Even l → ∀ s : ℝ, 0 < s → ‖S F l s‖ ≤ 1 := by
-  obtain ⟨M, F, α, h0, h1, g, u⟩ := QGRf.exists_small_R4_growth ε hε
-  refine ⟨M, F, α, h0, h1, g.crossing, g.real, g.analytic, g.pole, g.r4, g.physical, g.growth, g.regge, fun l hl s hs => ?_⟩
+  obtain ⟨M, F, α, h0, h1, g, i, u⟩ := QGRf.exists_small_R4_growth_int ε hε
+  refine ⟨M, F, α, h0, h1, g.crossing, g.real, g.analytic, g.pole, g.r4, g.physical, g.growth, g.regge,
+    fun l s hs => ?_, fun l hl s hs => ?_⟩
+  · simp only [geg_eq]; exact i l s hs
   have h := u l hl s hs
   have e : S F l s = QGRf.SMatrix F l s := by
     simp only [S, wave, geg_eq]; rfl

@@ -12,7 +12,7 @@
 \newcommand{\tr}{a^{\rm tree}}\newcommand{\bom}{\bar\omega}
 \title{The $R^4$ coefficient in ten dimensions is not bounded\\ away from zero by crossing, analyticity and unitarity alone}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026 (version 1.0, 23 December 2026)}
+\date{Preprint, December 2026 (version 1.1, 23 December 2026)}
 \begin{document}
 \maketitle\sloppy
 
@@ -21,7 +21,7 @@ In ten dimensions the first correction to maximal supergravity is the $R^4$ term
 For every $\varepsilon>0$ we construct a function $M(s,t,u)$ with full crossing symmetry, analyticity in the cut domain, the exact graviton pole, the universal one-loop term of maximal supergravity as $s,t\to0$, $T/s^2\to0$ at every fixed $t$ in the cut plane, and
 $|S_\ell(s)|\le1$ for all $s>0$ and all even $\ell$, whose $R^4$ coefficient lies in $(0,\varepsilon)$. So these conditions alone do not improve the bound $\alpha\ge0$. The functions obey $|M|\le C(1+1/|stu|)$ on the whole cut domain, as every finite ansatz of the numerics does, but in our construction $C$ is not uniform in
 $\varepsilon$. The proof is analytic. These functions are not supergravity amplitudes: they follow the one-loop term only in an energy range that shrinks to zero with $\varepsilon$, and they absorb where supergravity is still elastic. Nothing is said about string theory, about the minimum in quantum gravity, or about the limit
-of the numerical ansatz. A positive bound needs a further input, such as control of the low-energy expansion up to a fixed energy. We state what that input gives.
+of the numerical ansatz. A positive bound needs a further input, such as control of the low-energy expansion up to a fixed energy. We state what that input gives. A weaker version of the theorem, without the one-loop term and with a simpler function, is proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -261,6 +261,12 @@ two loops'' \cite{GMPV}: particle production starts later. (3) At fixed $s>2R/\n
 
 \textbf{Open.} (a) Does the infimum stay zero if elastic unitarity is imposed at threshold up to the order at which production starts, or if the whole perturbative expansion is prescribed as an asymptotic series? (b) Up to which energy $s_0$, and with which error, does the
 low-energy expansion hold in a consistent theory? Together with Proposition \ref{low0} an answer gives a positive bound. (c) What is the infimum if $|stu\,M|$ is bounded in part of $\cD$ by a fixed constant, and which such bound has a physical justification? (d) What is the infimum if elastic eikonal scattering is imposed at large impact parameter, or full multi-particle unitarity? (e) The same questions in nine and eleven dimensions.
+
+\section*{Formal proof in Lean 4}
+A weaker statement is proved in Lean~4 (version 4.35.0) with the library Mathlib. For every $\varepsilon>0$ there is a function $M$, symmetric, real and analytic on $\cD$ and with boundary values in the physical region, that satisfies (A2), (A3) and (A4) and has $R^4$ coefficient in $(0,\varepsilon)$. This function is not \eqref{M} but a simpler one, and it does not satisfy (A5): at low energy its absorption is of order $s^{1/2}$, larger than the one-loop term.
+The statement is \texttt{R4Statement.small\_R4\_growth} in the file \texttt{QGRfStatements.lean}, which repeats every definition. It contains the convergence of all partial-wave integrals. Nothing is assumed, and the proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proof by hand for this simpler function is in the file \texttt{PROOF.md} next to the Lean files. It avoids any analysis at large spin: all Taylor coefficients of the amplitude in $\cos^2\theta$ have positive imaginary part, and powers of $\cos^2\theta$ have non-negative partial waves.
+
+\emph{Not in Lean.} Theorem \ref{main} itself, that is (A5), the function \eqref{M} and its value of $\alpha$; in (A1), continuity at boundary points outside the physical region; the failure of (A5) just mentioned; the forward sum rule, $\alpha\ge0$ and Proposition \ref{low0}. The relation $T=8\pi G\,s^4M$ and the constant $C_G$ enter as definitions. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.

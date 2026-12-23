@@ -5,23 +5,29 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
 \newcommand{\cE}{\mathcal E}\newcommand{\cD}{\mathcal D}\newcommand{\cL}{\mathsf D}\newcommand{\cA}{\mathcal A}\newcommand{\cS}{\mathcal S}
 \newcommand{\tr}{a^{\rm tree}}\newcommand{\bom}{\bar\omega}
-\title{The $R^4$ coefficient in ten dimensions is not bounded\\ away from zero by crossing, analyticity and unitarity alone}
+\title{The $R^4$ coefficient in ten dimensions is not bounded\\ away from zero by crossing, analyticity and unitarity alone,\\ and a low-energy condition that gives a positive bound}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026 (version 1.1, 23 December 2026)}
+\date{Preprint, December 2026 (version 2.0, 23 December 2026)}
 \begin{document}
 \maketitle\sloppy
 
 \begin{abstract}
-In ten dimensions the first correction to maximal supergravity is the $R^4$ term, with coefficient $\alpha$ in Planck units. It is known that $\alpha\ge0$, and the numerical S-matrix bootstrap finds minima near $0.13$. We ask what the axioms alone imply.
-For every $\varepsilon>0$ we construct a function $M(s,t,u)$ with full crossing symmetry, analyticity in the cut domain, the exact graviton pole, the universal one-loop term of maximal supergravity as $s,t\to0$, $T/s^2\to0$ at every fixed $t$ in the cut plane, and
-$|S_\ell(s)|\le1$ for all $s>0$ and all even $\ell$, whose $R^4$ coefficient lies in $(0,\varepsilon)$. So these conditions alone do not improve the bound $\alpha\ge0$. The functions obey $|M|\le C(1+1/|stu|)$ on the whole cut domain, as every finite ansatz of the numerics does, but in our construction $C$ is not uniform in
-$\varepsilon$. The proof is analytic. These functions are not supergravity amplitudes: they follow the one-loop term only in an energy range that shrinks to zero with $\varepsilon$, and they absorb where supergravity is still elastic. Nothing is said about string theory, about the minimum in quantum gravity, or about the limit
-of the numerical ansatz. A positive bound needs a further input, such as control of the low-energy expansion up to a fixed energy. We state what that input gives. A weaker version of the theorem, without the one-loop term and with a simpler function, is proved in Lean~4.
+In ten dimensions the first correction to maximal supergravity is the $R^4$ term, with coefficient $\alpha$ in Planck units. It is known that $\alpha\ge0$, and the numerical S-matrix bootstrap finds minima between $0.11$ and $0.13$. We ask what the axioms alone imply, and what must be added to them.
+
+\emph{What is not enough.} For every $\varepsilon>0$ we construct a function $M(s,t,u)$ with full crossing symmetry, analyticity in the cut domain, the exact graviton pole, the universal one-loop term of maximal supergravity as $s,t\to0$, growth $T/s^2\to0$ of the amplitude $T$ at every fixed $t$ in the cut plane, and
+$|S_\ell(s)|\le1$ for all $s>0$ and all even $\ell$, whose $R^4$ coefficient lies in $(0,\varepsilon)$. So these conditions alone do not improve the bound $\alpha\ge0$. These functions are not supergravity amplitudes, and nothing follows from them about string theory or about the limit of the numerical ansatz.
+
+\emph{What is enough.} Suppose in addition that for $|t|\le Q^2$, at the unphysical points $0<u<s$, $s+u=|t|$ (values at $s+i0$, $u-i0$), $\im M\le4\kappa/|t|^3$, that is, at most $\kappa$ times the smallest absolute value of graviton exchange there. Then $\alpha$ is bounded below by an explicit positive constant. For $\kappa=Q=1$ in Planck units $\alpha\ge0.0197$, and $\alpha\ge0.0021$ if only $T/s^4\to0$;
+for $\kappa\ge1$ and $Q\le1$, $\alpha\ge8\cdot10^{-5}Q^2/\kappa^2$. The additional condition is an assumption. It does not follow from the others: any amplitude with $\alpha<0.0197$ violates it, with $\kappa=1$, at some $|t|\le51\,\alpha$. One-loop supergravity satisfies it for $|t|\le1$ with a margin of about $150$. For the full theory we do not prove it, and it fails at tree level in weakly coupled string theory, where a massive string level enters the region.
+The bound is weaker than the numerical minima and than the string value $0.1389$.
+
+The proofs are analytic. A weaker version of the first result, without the one-loop term and with a simpler function, is proved in Lean~4; the second result is not in Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -30,23 +36,35 @@ the amplitude is $T=8\pi G\,s^4M$, up to a universal polarisation factor, and at
 \begin{equation}\label{low} M=\frac1{stu}+\alpha+M_1(s,t,u)+\dots\end{equation}
 The first term is graviton exchange, $\alpha$ is the coefficient of $R^4$, and $M_1$, homogeneous of degree one, is the one-loop amplitude of supergravity. String theory realises all $\alpha\ge0.1389$. Guerrieri, Penedones and Vieira \cite{GPV} asked which values
 general principles allow. A dispersion relation gives $\alpha\ge0$. To find the true minimum they minimise $\alpha$ numerically over a family of crossing symmetric analytic functions subject to $|S_\ell(s)|\le1$, and extrapolate to $0.13\pm0.02$. The later work \cite{GMPV} finds
-$0.124\pm0.003$ and treats nine and eleven dimensions.
+$0.124\pm0.003$ and treats nine and eleven dimensions; the newest study \cite{AGH} finds $0.114\pm0.003$.
 
-\textbf{The result.} We prove that the conditions listed in Section \ref{ax} do not improve the bound $\alpha\ge0$: they are satisfied by functions with $\alpha$ as small as one likes (Theorem \ref{main}). Among the conditions is the one-loop term $M_1$. It is not imposed in \cite{GPV,GMPV}, and the
-authors of \cite{GMPV} write that ``the rigorous thing to do is to impose the right threshold behavior''. The constant in the growth condition (A3) may depend on the function; with a fixed constant the question is open.
+\textbf{First result: what is not enough.} We prove that the conditions listed in Section \ref{ax} do not improve the bound $\alpha\ge0$: they are satisfied by functions with $\alpha$ as small as one likes (Theorem \ref{main}). Among the conditions is the one-loop term $M_1$. It is not imposed in \cite{GPV,GMPV}, and the
+authors of \cite{GMPV} write that ``the rigorous thing to do is to impose the right threshold behavior''. The newest study \cite{AGH} includes this term in its ansatz and reports that in ten dimensions this does not change the numerical minimum. The constant in the growth condition (A3) may depend on the function; with a fixed constant the question is open.
 
-\textbf{Why it is true.} By a dispersion relation $\alpha$ is a positive sum over absorption at physical energies. The graviton pole at momentum transfer $q$ enters fixed-$t$ dispersion relations through the physical region and also through the window $0<s<|t|$,
+\textbf{Second result: what is enough.} The functions of Theorem \ref{main} show where a further input must act. At fixed $t<0$ the points $s,u>0$, $s+u=|t|$ lie in no physical region, unitarity does not limit $M$ there, and the functions with small $\alpha$ have a very large $\im M$ at these points. We show that this is the only way out.
+If $\im M$ is at most $4\kappa/|t|^3$ there for $|t|\le Q^2$, which is $\kappa$ times the smallest absolute value of graviton exchange, then $\alpha$ has an explicit positive lower bound (Theorems \ref{one1}, \ref{weak} and \ref{anyk}). A fixed constant $\kappa$, however large, and a fixed scale $Q$, however small, exclude $\alpha\to0$.
+The condition is an assumption about low energies. It is satisfied by the one-loop term of supergravity with a large margin (Proposition \ref{loop}), it is not proved for the full theory, and it fails at tree level in weakly coupled string theory (Section \ref{mean}). We also prove, without the further condition, the inequality $\alpha\ge\frac2\pi\int\frac{ds}s\im M(s,0)$ from (A1)--(A4) (Lemma \ref{sr}). In version 1 this sum rule was an assumption.
+
+\textbf{Why the first result is true.} By a dispersion relation $\alpha$ is a positive sum over absorption at physical energies. The graviton pole at momentum transfer $q$ enters fixed-$t$ dispersion relations through the physical region and also through the window $0<s<|t|$,
 which is unphysical, and the axioms do not limit its size. Gravity can therefore be switched off in the physical region at impact parameters shorter than $\sqrt{\nu_0}$, for a large length squared $\nu_0$, while the pole stays exact. Beyond that distance unitarity asks for an absorption
 that contributes only $O(1/\nu_0)$ to $\alpha$. The one-loop term is part of this absorption, and fixing it as $s\to0$ does not say up to which energy it must be followed.
 
-\textbf{What is not claimed.} The functions of Theorem \ref{main} are not candidates for a theory of gravity (Section \ref{open}). We say nothing about string theory, and nothing about the smallest $\alpha$ in a consistent theory of quantum gravity. We do not claim that the numerical minima of
+\textbf{What is not claimed.} The functions of Theorem \ref{main} are not candidates for a theory of gravity (Section \ref{open}). The first result says nothing about string theory, and neither result says anything about the smallest $\alpha$ in a consistent theory of quantum gravity. We do not claim that the numerical minima of
 \cite{GPV,GMPV} converge to zero: we have not shown that their ansatz can approximate our functions while keeping unitarity. What follows is that a positive minimum, and in particular its agreement with string theory, cannot be a consequence of these conditions alone.
+The second result is conditional. It is a theorem about amplitudes that satisfy the further condition, not a bound on $\alpha$ in quantum gravity, and it does not explain the numerical minimum.
 
 \textbf{Earlier work.} The nearest statement we know is by H\"aring and Zhiboedov \cite{HZ}: for graviton scattering in four dimensions at weak coupling, with meromorphic amplitudes and in units of the mass of the first heavy state, the numerical lower bound on the $R^4$ coefficient extrapolates to about $0$,
 the value of the dual bound. The bounds of \cite{CMRS} are also for weak coupling. Das and Sinha \cite{DS} minimise $\alpha$ in nine, ten and eleven dimensions with a one-scale ansatz, in ten dimensions also with additional scales, and study the partial waves of the minimising amplitudes at high energy. In ten dimensions their three truncations give
-$0.1686$, $0.1385$ and $0.1433$, and they note that, with unitarity imposed at finitely many spins and energies, such a minimum is not a rigorous bound. A bootstrap study of the ten-dimensional problem by Armanini, Guerrieri and H\"aring is announced in \cite{AGH}. We looked through the papers citing \cite{GPV} and \cite{GMPV} (INSPIRE, 22 December 2026, mostly by title) and found no statement that the infimum is zero at finite Planck length. If
+$0.1686$, $0.1385$ and $0.1433$, and they note that, with unitarity imposed at finitely many spins and energies, such a minimum is not a rigorous bound. Armanini, Guerrieri and H\"aring \cite{AGH} compute the minimum numerically in five to eleven dimensions. In ten dimensions they find $0.114\pm0.003$, which they note is weaker than the $0.124\pm0.003$ of \cite{GMPV}. For nine and more dimensions they derive $\alpha\ge0$ from the forward sum rule. They remark that for flux tubes in two dimensions the low-energy coefficients can be proved not to be bounded by two-particle scattering alone once particles are produced,
+while for gravity, in a discussion of five and six dimensions, ``we have no theorem''. We looked through the papers citing \cite{GPV} and \cite{GMPV} (INSPIRE, 22 December 2026, mostly by title) and found no statement that the infimum is zero at finite Planck length. If
 you know one, please tell the author.
 
+A conditional positive lower bound under a different assumption is in print. Ghosh, Raman and Sinha \cite[(109)--(111)]{GRS} assume that the full amplitude, as a function of a crossing-symmetric variable, is typically real in a disc of size $\mathsf a$ up to an energy $\omega$. In our normalisation this gives $\alpha\ge\frac{\mathsf a^2-4}{2\,\omega^6\mathsf a^2}$, which is positive for $\mathsf a>2$; for $\omega=1$ in Planck units the value $\mathsf a=2.32$ gives $0.13$, which, as they note, coincides with the strong-coupling result of \cite{GPV}; $\mathsf a$ is not derived there. Their argument does not use (A4).
+In \cite{GMPV} a lower bound is estimated with a model for the inelasticity due to black holes. For the second result we searched the web and arXiv on 23 December 2026, but no citation database. Apart from these and from Proposition \ref{low0}, we found no positive lower bound on $\alpha$, conditional or not. If you know one, please tell the author.
+
+\textbf{Plan.} Sections \ref{ax} to \ref{open} are the first part; their numbering is that of version 1. Sections \ref{suff} to \ref{mean} are the second part and can be read after Section \ref{ax}.
+
+\part*{\large First part: what is not enough}
 \section{Conditions and partial waves}\label{ax}
 Let $\cD=\{(s,t,u):s+t+u=0,\ s,t,u\notin[0,\infty)\}$, including non-real values. We ask for:
 \begin{itemize}\itemsep1pt
@@ -62,7 +80,7 @@ spins and energies, together with conditions at large energy and large spin that
 
 \textbf{Growth.} The bound in (A3) deserves a comment, because an expert will first ask how these functions grow in unphysical directions. Polynomial boundedness on all of $\cD$, or at complex $t$ near $0$, is a natural condition: it is what allows fixed-$t$ dispersion relations at complex $t$, and a finite ansatz satisfies it. Without the Gaussian averages
 of Section \ref{blocks} our construction would violate it. With them it holds, so imposing it does not change the infimum. The price is the constant: $C$ is finite for each function, but our estimate of it depends on $n$, which we increase with $\nu_0$, so we have no $C$ that is uniform as $\alpha\to0$. The searches of \cite{GPV,GMPV} do not impose a uniform constant either: the coefficients of the ansatz are free. A bound on $stu\,M$ in part of $\cD$ with a fixed constant is a different, quantitative condition; we have no functions with small $\alpha$ that satisfy it, and what it implies for
-the infimum is open.
+the infimum is open. Theorem \ref{eucl} is a partial answer.
 
 \textbf{Partial waves.} In the physical region of the $s$ channel $s>0$ stands for $s+i0$, $x=\cos\theta\in(-1,1)$, $t=-\frac s2(1-x)$, $u=-\frac s2(1+x)$. We use $y=1-x^2\in(0,1]$ throughout. Let $G_\ell$ be the Gegenbauer polynomial $C^{(7/2)}_\ell$ normalised to $G_\ell(1)=1$, so $|G_\ell|\le1$. For $f$ on $(-1,1)$ put
 \[ f_\ell=\int_{-1}^1(1-x^2)^3G_\ell(x)f(x)\,dx,\qquad S_\ell=1+ia_\ell,\qquad a_\ell(s)=C_G\,s^7\,[M(s,\cdot)]_\ell,\qquad C_G=\frac{\pi^3}{12288}.\]
@@ -126,7 +144,7 @@ each depending only on those before it (and on $\delta$, which is fixed); only $
 \begin{theorem}\label{main} For suitable $L,R,B,\kappa,\sigma_c$, for every sufficiently large $\nu_0$ and every $n\ge n(\nu_0)$, the function \eqref{M} satisfies (A1)--(A5), with
 \[\alpha=\frac{\pi^2}{1920\,\nu_0}\int_0^\infty\Xi(r)\,dr .\]
 So for every $\varepsilon>0$ there are functions satisfying (A1)--(A5) with $0<\alpha<\varepsilon$.\end{theorem}
-These functions also satisfy the forward sum rule \eqref{fsr} from which \cite[(7)--(8)]{GPV} derive $\alpha\ge0$. So under (A1)--(A5) and the sum rule the infimum of $\alpha$ is exactly $0$.
+These functions also satisfy the forward sum rule \eqref{fsr} from which \cite[(7)--(8)]{GPV} derive $\alpha\ge0$. By Lemma \ref{sr} below, $\alpha\ge0$ follows from (A1)--(A4) without assuming the sum rule. So under (A1)--(A5) the infimum of $\alpha$ is exactly $0$, and by Corollary \ref{nonew} it is not attained.
 
 The roles are as follows. The first term of \eqref{M} contains the graviton pole, is small in the physical region when $X\gg1/\nu_0$, and absorbs enough for unitarity when $s\nu_0\ge S$. Below that energy its absorption has no definite sign. $N$ is the one-loop amplitude with its double spectral function cut off at $1/\nu_0$ and enhanced; its absorption is positive in every partial wave.
 
@@ -246,38 +264,184 @@ The proof shows what is missing: (A5) holds with an error that is small only at 
 \[\alpha\ \ge\ \frac{7\pi^2}{4320}\,(1-\lambda)^2\,s_0\ =\ 0.01599\,(1-\lambda)^2s_0 .\]
 If this holds for all even $\ell$, the constant is $\frac{\pi^2}{576}=0.01713$.\end{proposition}
 \begin{proof} $\im a_\ell\ge\frac12|a_\ell|^2\ge(1-\lambda)^2u_\ell$ for $s<s_0$. $\im M(s,0)$ is a sum of the $\im a_\ell\ge0$ with positive coefficients, and by \eqref{one} the values $u_\ell$ add up to $\frac{\pi^3}{1152}s$, of which spin $0$ contributes $\frac{u_0}{C_Gs^7\cdot32/35}=\frac{7\pi^3}{8640}s$, a fraction $\frac{14}{15}$.\end{proof}
-For a general $M$ the sum rule is the forward limit of a fixed-$t$ dispersion relation \cite[(7)]{GPV}, and here it is an assumption. The hypothesis cannot hold far: $|a_\ell|\le2$ by (A4), and $\tr_0=\pi^3s^4/2880$ reaches $2$ at $s=3.69$. With this $s_0$ and $\lambda=0$ the
-proposition gives $0.059$, which is below the values $0.12$--$0.14$ of the bootstrap and of string theory. A model estimate of this kind, with inelasticity from black holes, is discussed in \cite{GMPV}. For our functions the hypothesis fails above some $s_0\sim1/\nu_0$, in agreement with $\alpha\sim1/\nu_0$.
+For a general $M$ the sum rule is the forward limit of a fixed-$t$ dispersion relation \cite[(7)]{GPV}, and here it is an assumption. The proof uses only the inequality $\alpha\ge\frac2\pi\int\frac{ds}s\im M(s,0)$, which follows from (A1)--(A4) by Lemma \ref{sr}; so the proposition is true for every $M$ with (A1)--(A4). A different input is studied in the second part. The hypothesis cannot hold far: $|a_\ell|\le2$ by (A4), and $\tr_0=\pi^3s^4/2880$ reaches $2$ at $s=3.69$. With this $s_0$ and $\lambda=0$ the
+proposition gives $0.059$, which is below the values $0.11$--$0.14$ of the bootstrap and of string theory. A model estimate of this kind, with inelasticity from black holes, is discussed in \cite{GMPV}. For our functions the hypothesis fails above some $s_0\sim1/\nu_0$, in agreement with $\alpha\sim1/\nu_0$.
 
 \section{A numerical illustration}\label{num}
 Theorem \ref{main} shows that constants exist; it does not compute them. As an illustration, not part of the proof, two separately written programs evaluated the partial waves in double precision, with $n=\infty$, $\delta=\frac15$, $L=400$, $B=10^7$, $\Xi(r)=(1+Br)(1-r^2/60^2)^4$ on $[0,60]$, $\kappa=0.005$, $\sigma_c=10^{20}$, so that $\alpha=1.85\cdot10^7/\nu_0$. Let $\mathcal R=2\im a_\ell/|a_\ell|^2$; unitarity is $\mathcal R\ge1$.
 One program works in the limit $\nu_0\to\infty$ and finds $\mathcal R\ge62.7$ at fixed $s\nu_0$, on 50 energies with $10^{-3}\le s\nu_0\le3\cdot10^{22}$, and $\mathcal R\ge7.87$ at fixed $s/\nu_0^3$. The other works at $\nu_0=10^9$, where $\alpha=0.0185$, with all terms added, and finds the same two numbers; for $s\nu_0\to0$ the ratio tends to $1$ from above, as it must by (A5) ($1.11$ at $s\nu_0=10^{-8}$). For the first term of \eqref{M} alone $\mathcal R$ falls to about $-9\cdot10^6$ near $s\nu_0=1$, so $N$ is needed.
 These are samples in $s$ and $\ell$, limited by double precision to low spins at small $s\nu_0$, and not a certificate. No attempt was made to make the constants small.
 
-\section{What these functions are not, and what stays open}\label{open}
+\section{What these functions are not}\label{open}
 \textbf{Not supergravity amplitudes.} (1) They follow the one-loop term only for $s\ll1/(B\nu_0)$; in the example this means $s\ll5\cdot10^{-15}\alpha$ in Planck units. (2) $2\im a_\ell-|a_\ell|^2$ starts at order $s^9$, while in supergravity ``unitarity is saturated at threshold up to
 two loops'' \cite{GMPV}: particle production starts later. (3) At fixed $s>2R/\nu_0$ the ratio $2\im a_\ell/|a_\ell|^2$ tends to a constant larger than $1$ as $\ell\to\infty$, about $6.7\cdot10^3$ in the example. So the elastic eikonal scattering expected at large impact parameter is not reproduced.
 (4) At unphysical momenta they are far from graviton exchange. For $s=u=-t/2$, on the edge of $\cD$, one has $8J=4$ and $P_n\approx\frac23\,4^n/n$, so the expansion (A5), though uniform in $\cD$, sets in there only below a scale that is doubly exponentially small in $n$, and the constant in (A3) is correspondingly large. No condition in Section \ref{ax} forbids any of this.
 
-\textbf{Open.} (a) Does the infimum stay zero if elastic unitarity is imposed at threshold up to the order at which production starts, or if the whole perturbative expansion is prescribed as an asymptotic series? (b) Up to which energy $s_0$, and with which error, does the
-low-energy expansion hold in a consistent theory? Together with Proposition \ref{low0} an answer gives a positive bound. (c) What is the infimum if $|stu\,M|$ is bounded in part of $\cD$ by a fixed constant, and which such bound has a physical justification? (d) What is the infimum if elastic eikonal scattering is imposed at large impact parameter, or full multi-particle unitarity? (e) The same questions in nine and eleven dimensions.
+\part*{\large Second part: a condition that is enough}
+\section{A further condition, and what it gives}\label{suff}
+\textbf{Conventions.} From here on $T=|t|=-t>0$, and the growth of the amplitude $8\pi G\,s^4M$ is stated for $M$. The letters $Q,\kappa,k,p,a,w,W,F$ are used afresh. Put $N_\ell=\big(\int_{-1}^1(1-c^2)^3G_\ell(c)^2dc\big)^{-1}$ and
+\begin{equation}\label{D} D(s)=\sum_{\ell\ \rm even}\frac{N_\ell\,\im a_\ell(s)}{C_Gs^7}\in[0,\infty],\end{equation}
+which is $\im M(s,0)$ when that exists.
+
+\textbf{Setting.} We keep (A1), (A2) and (A4). Of (A3) much less is needed, and only at real negative $t$:
+\begin{itemize}\itemsep1pt
+\item[(A3$'$)] for every real $t<0$, $sM\to0$ as $|s|\to\infty$ in the closed upper half plane; and there are $t_0>0$ and $C$ with $|M|\le C(1+\frac1{|stu|})$ for $-t_0\le t<0$ and $s$ in the closed upper half plane.
+\end{itemize}
+The first half says that the amplitude divided by $s^3$ tends to $0$. (A3) implies (A3$'$). Nothing is asked at $t$ off the negative axis, so the growth $s^{2+\alpha't/2}$ of string theory, which exceeds every fixed power at large positive $t$, is not excluded. Crossing between $s$ and $u$ and between $t$ and $u$, reality, and analyticity in $s$ at fixed $t<0$ are all that is used of (A1). (A5) is not used.
+
+\textbf{The window.} At fixed $t=-T$ the points with $s>0$, $u>0$, $s+u=T$ lie on the boundary of $\cD$ but in no physical region. We call them the window. $M$ is taken there at $s+i0$, $u-i0$, at fixed real $t$. All three invariants are at most $T$ in size, so for small $T$ this is a low-energy region. Graviton exchange $\frac1{stu}$ is real there, and its smallest absolute value is $4/T^3$,
+at $s=u$. $\im M$ is odd under $s\leftrightarrow u$. For $\kappa>0$ and $Q>0$ the further condition is
+\begin{equation}\label{W}\tag*{(W$_{\kappa,Q}$)}\im M(s,t)\ \le\ \frac{4\kappa}{|t|^3}\qquad\text{whenever }\ 0<u<s,\quad s+u=|t|\le Q^2.\end{equation}
+In words: for momentum transfers up to $Q$ the absorptive part in the window is at most $\kappa$ times the smallest absolute value of graviton exchange there. The condition is one-sided. It asks nothing about the physical region, about $\re M$, or about $|t|>Q^2$. It is an assumption. We do not derive it from the other conditions, and by Corollary \ref{nonew} it does not follow from them.
+Section \ref{mean} says where we expect it to hold and where it fails.
+
+\begin{theorem}\label{one1} Let $M$ satisfy (A1), (A2), (A3$'$), (A4) and \emph{(W$_{\kappa,Q}$)}. Put $g=\frac{121-156\ln2}{14\pi}=0.29260$ and $c_0=\frac{1715\,\pi^4}{4137984}=0.040371$. Then
+\[\alpha\ \ge\ c_0\int_0^{Q^2}\big[1-g\kappa-1.59\,\alpha T^3\big]_+^2\,dT .\]
+In particular $\alpha\ge0.0197\,Q^2$ for $\kappa\le1$, $Q\le1$; for $\kappa=Q=1$, in Planck units, $\alpha\ge0.0197$; and $\alpha\ge0.0368$ for $\kappa=0.1$, $Q=1$.\end{theorem}
+\begin{theorem}\label{weak} Let $M$ satisfy the same conditions with $M\to0$ in place of $sM\to0$ in (A3$'$), the growth assumption of \cite{GPV}. Then
+\[\alpha\ \ge\ 0.003395\int_0^{Q^2}\big[1-0.2098\,\kappa-0.793\,\alpha T^3\big]_+^2\,dT,\qquad\text{and }\ \alpha\ge0.0021\ \text{ for }\kappa=Q=1 .\]\end{theorem}
+\begin{theorem}\label{anyk} Let $M$ satisfy (A1), (A2), (A3$'$), (A4) and \emph{(W$_{\kappa,Q}$)} with $\kappa\ge1$ and $Q\le1$. Then $\alpha\ge8\cdot10^{-5}\,Q^2/\kappa^2$.\end{theorem}
+Since (W$_{\kappa,Q}$) implies the condition with $\max(\kappa,1)$ and $\min(Q,1)$, every fixed $\kappa$ and $Q$ exclude $\alpha\to0$.
+\begin{corollary}\label{nonew} Let $M$ satisfy (A1), (A2), (A3$'$) and (A4). Then $\alpha>0$. If $\alpha<0.0197$, there is a point with $0<u<s$ and $s+u=|t|\le51\,\alpha$ at which $\im M>4/|t|^3$. If $\alpha_n\to0$ along a sequence of such functions and $Q\le1$ is fixed, then \emph{(W$_{\kappa_n,Q}$)} can hold for the $n$-th function only if $\kappa_n\ge0.0089\,Q\,\alpha_n^{-1/2}$, for $n$ large.\end{corollary}
+\begin{corollary}\label{avg} Let $M$ satisfy (A1), (A2), (A3$'$), (A4), and put $\omega(T)=\frac{2T}\pi\int_0^{T/2}x\,(\im M)_+\,dx$ with $x=s-\frac T2$. Then, for every $Q>0$,
+\[\alpha\ \ge\ c_0\int_0^{Q^2}\big[1-\omega(T)-1.59\,\alpha T^3\big]_+^2\,dT .\]
+For the one-loop term alone, $\omega_1(T)=\frac{\pi^2(3\pi^2-29)}{3456}\,T^4=0.0017386\,T^4$. If $\omega\le K\omega_1$ for $T\le4.897\,K^{-1/4}$, then $\alpha$ is at least $0.041$, $0.024$, $0.0139$, $0.0044$ for $K=10^2,10^3,10^4,10^6$.\end{corollary}
+\begin{theorem}\label{eucl} Let $M$ satisfy (A1), (A2), (A3$'$), (A4). Suppose that for all $0<T=|t|\le Q^2$: $|stu\,M|\le K$ in the window, with some constant $K$; and at one imaginary energy $Y>0$, the same for all $T$, $stu\,M\ge\phi_0>0$ at $s=\frac T2+iY$, $u=\frac T2-iY$. Then
+\[\alpha\ \ge\ \frac\pi3\,Y\int_0^{Q^2/Y}\frac{x\,\big[\frac{\pi\phi_0}8-\frac{Kx^3}{12}\big]_+^2}{5+3.4\,x+1.25\,x^2}\,dx\ >\ 0 .\]\end{theorem}
+$stu\,M$ is real at these points, and it is $1$ for pure graviton exchange. For $\phi_0=\frac12$, $K=1$, $Q^2=Y$ the bound is $0.0019\,Y$. Theorem \ref{eucl} concerns the bound on $stu\,M$ with a fixed constant that was open question (c) of version 1. We do not know whether that bound alone is enough; together with a positive lower bound on $stu\,M$ at one imaginary energy, for all $|t|\le Q^2$, it is.
+
+\textbf{Why it is true.} By unitarity $\alpha$ controls the size of the physical amplitude: $\im a_\ell\ge\frac12|a_\ell|^2$ turns the sum over absorption into $\alpha\ge\frac{\pi^2}{768}\int|stu\,M|^2$ over the physical region, with a positive weight (Lemma \ref{L2}). So $\alpha$ is small only if $stu\,M$ is small there. At fixed $t$ it cannot be small everywhere on the real $s$ axis, because it is $1$ at both graviton poles.
+The axis has two parts, the physical region and the window. A conformal map sends the first to a half circle and the second to a diameter, and gives sum rules that contain only $\im M$ in the window (Lemma \ref{win}). If that is not large, $\re(stu\,M)$ has an average of order one in the physical region. The functions of the first part escape by a large $\im M$ in the window. The hypothesis that does the work is the fixed scale $Q$: (W$_{\kappa,Q}$) holds
+for each of those functions with some $Q$, by (A5) and Proposition \ref{loop}, but this $Q$ tends to zero with $\alpha$.
+
+\section{Three lemmas}\label{three}
+\begin{lemma}\label{sr} Let $M$ satisfy (A1), (A2), (A4) and (A3$'$), where $M\to0$ in place of $sM\to0$ is enough. Then
+\[\alpha\ \ge\ \frac2\pi\int_0^\infty\frac{ds}s\,D(s).\]
+In particular $\alpha\ge0$, and $D(s)<\infty$ for almost every $s$. For these $s$ the partial-wave series of $\im M$ converges absolutely and $|\im M(s,t)|\le D(s)$ for $-s<t<0$.\end{lemma}
+In \cite{GPV} and \cite{AGH} the equality is obtained by taking $t\to0$ under the integral. Only the inequality is used here, and the proof shows that it needs no assumption about the forward limit.
+\begin{proof} \emph{Fixed $t$.} Let $a=\frac T2$ and $z=s-a$. Then $u=a-z$ and $stu=T(z^2-a^2)$. Put $m=M-\frac1{stu}$. By (A1)--(A3$'$) $m$ is analytic for $\im z>0$, bounded near $z=\pm a$, otherwise continuous on the closed half plane, and $m\to0$ at infinity. Crossing $s\leftrightarrow u$ and reality give $m(-z^*)=m(z)^*$, so on the real axis $\re m$ is even and $\im m=\im M$ is odd. Cauchy's formula at $iY$, and the
+same integral for the point $-iY$, where it vanishes, give by addition $m(iY)=\frac1{2\pi i}\int_{\mathbb R}m(x)\frac{2x}{x^2+Y^2}dx$, hence
+\begin{equation}\label{fixt} m(iY)=\frac2\pi\int_0^\infty\frac{x\,\im M}{x^2+Y^2}\,dx ,\end{equation}
+as a limit of integrals up to $x=S$, $S\to\infty$. Let $\eta>0$ and choose $\delta>0$ with $|m-\alpha|\le\eta$ for $|s|,|t|\le\delta$. Fix $Y\in(0,\frac\delta4]$. For $T\le\frac\delta4$ the left side of \eqref{fixt} is real and at most $\alpha+\eta$, and $|\im M|\le\eta$ where $s\le\delta$.
+
+\emph{An average over $t$.} In $\mathbb R^9$ let $\phi=\int_{1/4}^{1/2}1_{B_r}*1_{B_r}\,dr$, where $B_r$ is the ball of radius $r$. It is radial, non-negative, and vanishes for $|q|\ge1$. Its Fourier transform is $(2\pi)^9|p|^{-9}\int_{1/4}^{1/2}r^9J_{9/2}(r|p|)^2dr\ge c_1'(1+|p|)^{-10}$ with $c_1'>0$. Moreover there are constants $C_1',A$ with
+\begin{equation}\label{FT}\big|\widehat{|q|^{2k}\phi}\,(p)\big|\le C_1'A^k(1+|p|)^{-10}\qquad(k\ge0).\end{equation}
+Indeed, for $q=x-x'$ one has $|q|^2=|x|^2+|x'|^2-2x\cdot x'$, so $|q|^{2k}(1_{B_r}*1_{B_r})$ is a sum of convolutions of functions $x^\beta1_{B_r}$ and $x'^\gamma1_{B_r}$ with $|\beta|+|\gamma|=2k$, whose coefficients have absolute values adding up to at most $36^k$. The transform of $x^\beta1_{B_r}$ is at most $C(1+|\beta|)^{C}(1+|p|)^{-5}$: integrate by parts five times in the direction of $p$; the surface terms are transforms of polynomials on the sphere $S^8$, which are $O(|p|^{-4})$ by stationary phase
+\cite[Ch.~VIII]{Stein}, with a constant that grows like a power of the degree.
+
+Let $d\nu(q)=Z\,\phi(q/\varepsilon)\,q^7dq$ be the probability measure on $0<q\le\varepsilon$, put $T=q^2$, and let $s_\varepsilon=\Lambda\varepsilon^2$ with a constant $\Lambda\ge4$ fixed below. We average \eqref{fixt} over $\nu$ and let $\varepsilon\to0$.
+
+(i) The part $s\le s_\varepsilon$, which contains the window, is at most $\eta\int_0^{\Lambda\varepsilon^2}xY^{-2}dx\to0$.
+
+(ii) If $s\ge s_\varepsilon$, every $q\le\varepsilon$ is in the physical region. Put $\zeta=\frac{q^2}s=\frac{1-c}2$ with $c=\cos\theta$. Then $q^7dq=\frac{s^4}{256}(1-\zeta)^{-3}(1-c^2)^3dc$ and $x=s(1-\frac\zeta2)$. For $s>0$ the function $M(s,\cdot)$ is square integrable with the weight $(1-c^2)^3$: use the bound in (A3$'$) near $t=0$, crossing near $u=0$, and continuity in between. By Parseval's formula the average of $\frac{x\im M}{x^2+Y^2}$ at fixed $s$ is
+\begin{gather*}\sum_{\ell\ \rm even}\frac{N_\ell\im a_\ell}{C_Gs^7}\,W_\ell(s),\qquad B(\zeta)=\frac{(1-\zeta)^{-3}(1-\frac\zeta2)}{(1-\frac\zeta2)^2+Y^2/s^2},\\ W_\ell=\frac{Zs^3}{256}\int_{-1}^1(1-c^2)^3G_\ell(c)\,\phi(q/\varepsilon)\,B(\zeta)\,dc .\end{gather*}
+\emph{Claim: $W_\ell\ge0$.} $B$ is analytic for $|\zeta|<1$. On $|\zeta|=\frac12$ we have $\re(1-\frac\zeta2)^2\ge\frac9{16}$, so $|B|\le8\cdot\frac54\cdot\frac{16}9\,B(0)\le18\,B(0)$, and $B=\sum_kb_k\zeta^k$ with $b_0=B(0)>0$ and $|b_k|\le18\cdot2^kb_0$, uniformly in $s$ and $Y$. Next, $q=2r\sin\frac\theta2$ with $r=\frac{\sqrt s}2$ is the distance of two points of the sphere of radius $r$ in $\mathbb R^9$ that are seen under the angle $\theta$, and $G_\ell(\cos\theta)$ are the zonal functions of this sphere.
+By the expansion of plane waves the coefficient $[f]_\ell=\int(1-c^2)^3G_\ell f\,dc$ of a radial function $f$ on $\mathbb R^9$ is $K_\ell\int\hat f(p)\big[(r|p|)^{-7/2}J_{\ell+7/2}(r|p|)\big]^2dp$ with $K_\ell>0$. Hence $|\hat f|\le C\hat h$ implies $|[f]_\ell|\le C[h]_\ell$. With \eqref{FT} and scaling, $|[\zeta^k\phi(q/\varepsilon)]_\ell|\le\frac{C_1'}{c_1'}\big(\frac{A\varepsilon^2}s\big)^k[\phi(q/\varepsilon)]_\ell$. As $s\ge\Lambda\varepsilon^2$,
+\[W_\ell\ \ge\ \frac{Zs^3}{256}\,b_0\,[\phi(q/\varepsilon)]_\ell\Big(1-\frac{18C_1'}{c_1'}\sum_{k\ge1}\Big(\frac{2A}\Lambda\Big)^k\Big)\ \ge\ 0\]
+if $\Lambda$ is large. This choice does not depend on $\ell,s,Y,\varepsilon$.
+
+\emph{Limits.} Cut the contour behind \eqref{fixt} at $|z|=S-a$. The contribution of the arcs tends to $0$ for each $q$ as $S\to\infty$ and is at most $C(1+\frac1T)$ by (A3$'$), which is integrable for $\nu$. For $s_\varepsilon\le s\le S$ the integrand is at most $C_\varepsilon(1+\frac1T)$, so the order of the integrals over $s$ and $q$ may be changed. All terms in (ii) are non-negative. So for $0<s_1<s_2$ and every $L$
+\[\alpha+\eta\ \ge\ -o(1)+\frac2\pi\int_{s_1}^{s_2}\sum_{\ell\le L}\frac{N_\ell\im a_\ell}{C_Gs^7}\,W_\ell(s)\,ds\qquad(\varepsilon\to0).\]
+$W_\ell(s)$ is the average of $G_\ell(c)\frac x{x^2+Y^2}$ over $\nu$, and tends to $\frac s{s^2+Y^2}$ uniformly on $[s_1,s_2]$. Let $\varepsilon\to0$, then $L,s_2\to\infty$ and $s_1\to0$, then $Y\to0$ and $\eta\to0$, by monotone convergence. The last claim follows from $|G_\ell|\le1$ and the continuity of $M$.\end{proof}
+\textbf{Consequence for the first part.} Only this direction of \eqref{fsr} was used in the proof of Proposition \ref{low0}. So Proposition \ref{low0} is true for every $M$ with (A1)--(A4), without assuming the sum rule. The infimum of $\alpha$ under (A1)--(A5) is exactly $0$.
+
+\begin{lemma}\label{L2} Let $M$ be as in Lemma \ref{sr}, $F=stu\,M$ and $W(s,T)=\frac{8T(s-T)}{s^3}$. Then
+\[\alpha\ \ge\ \frac{\pi^2}{768}\int_0^\infty\!ds\int_{-1}^1\!dc\,(1-c^2)\,|F|^2\ =\ \frac{\pi^2}{768}\int_0^\infty\!ds\int_0^s\!dT\;W(s,T)\,|F|^2 .\]\end{lemma}
+\begin{proof} By Parseval and $|a_\ell|^2\le2\im a_\ell$, $\int(1-c^2)^3|M|^2dc=\sum_\ell\frac{N_\ell|a_\ell|^2}{(C_Gs^7)^2}\le\frac{2D(s)}{C_Gs^7}$. Multiply by $s^6$, integrate over $s$ and use Lemma \ref{sr}: the result is at most $\frac{\pi\alpha}{C_G}=\frac{12288}{\pi^2}\alpha$. Since $stu=\frac14s^3(1-c^2)$, $|M|^2=\frac{16|F|^2}{s^6(1-c^2)^2}$. Finally $1-c^2=\frac{4T(s-T)}{s^2}$ and $|dc|=\frac{2dT}s$.\end{proof}
+As a check, $F=1$ for $s<s_0$ gives $\frac{\pi^2}{576}s_0$, the constant of Proposition \ref{low0} for all spins.
+
+\begin{lemma}\label{win} Fix $T>0$, $a=\frac T2$, $z=s-a$, and for $\im z\ge0$ let $w(z)=\frac z{a+\sqrt{a^2-z^2}}$ with $\re\sqrt{\cdot}\ge0$. Let $k$ be an odd real polynomial with $k(1)=1$ and $k'(1)=0$, and let $M$ satisfy (A1), (A2) and either $sM\to0$ at infinity, or $M\to0$ and $k(i)=0$. Then, with $k$ evaluated at $w(x)$,
+\begin{equation}\label{wsr}\int_0^ak\,\im M\,dx+\int_a^\infty\big(\im M\,\re k+\re M\,\im k\big)\,dx=\frac\pi{T^2}.\end{equation}\end{lemma}
+\begin{proof} $w$ is analytic for $\im z>0$ and maps the half plane onto the upper half disc, with $w(-z^*)=-w(z)^*$. On the boundary, $w$ is real with $0<w<1$ for $0<x<a$, and for $x>a$ it is $e^{i\theta}$ with $\cos\theta=\frac ax$. At infinity $w=i+\frac az+O(z^{-2})$. So $M\,k(w(z))=o(1/z)$ at infinity, and its integral along the real axis, passed from above, is $0$. Write $M=\frac1{stu}+m$ with $m$ bounded near $\pm a$. Because $2aT=T^2$,
+$\frac1{stu}=\frac1{T^2}\big(\frac1{z-a}-\frac1{z+a}\big)$, and because $k'(1)=0$ and $w\mp1=O(|z\mp a|^{1/2})$, $k(w(z))\mp1=O(|z\mp a|)$ near $\pm a$. So each pole contributes $-\frac{i\pi}{T^2}$, and the principal value of $\int_{\mathbb R}M\,k\,dx$ is $\frac{2\pi i}{T^2}$. On the axis $\re(Mk)$ is odd and $\im(Mk)$ is even. Take imaginary parts. Near $x=a$ one has $\im k=O((x-a)^{3/2})$, so the integrals converge there.\end{proof}
+
+\textbf{The basic inequality.} For $x>a$, that is $s>T$, we have $M=\frac F{T\,s(s-T)}$. Multiply \eqref{wsr} by $\frac{T^2}\pi$:
+\begin{equation}\label{basic}\begin{gathered}\int_a^\infty\re F\;\nu\,dx=1-\omega_k(T)-P(T),\qquad\nu=\frac{T\,\im k}{\pi\,s(s-T)},\\\omega_k=\frac{T^2}\pi\int_0^ak\,\im M\,dx,\qquad P=\frac{T^2}\pi\int_a^\infty\im M\,\re k\,dx.\end{gathered}\end{equation}
+(a) Put $x=a\xi$, so $\xi=\frac{2w}{1+w^2}$. If $k\ge0$ on $[0,1]$, then (W$_{\kappa,Q}$) gives $\omega_k\le\frac{2\kappa}\pi\bar k$ for $T\le Q^2$, with $\bar k=\int_0^1k\,d\xi$.
+(b) $s=\frac T2\big(1+\frac1{\cos\theta}\big)$. Let $p=\sup_\theta\big(1+\frac1{\cos\theta}\big)|\re k(e^{i\theta})|$, which is finite because $\re k(i)=0$. By Lemma \ref{sr}, $|P|\le\frac{T^2}\pi\int D(s)\,|\re k|\,ds\le\frac{T^2}\pi\cdot\frac{pT}2\cdot\frac{\pi\alpha}2=\frac p4\,\alpha T^3$, and the integral $P$ converges absolutely.
+(c) With $c=\cos\theta=\frac T{2s-T}$ the integral
+\[ j=\int_T^\infty\frac{\nu^2}W\,ds=\frac1{4\pi^2}\int_0^1\frac{(1+c)(\im k)^2}{(1-c)^3}\,dc\]
+does not depend on $T$; it is finite because $k'(1)=0$. The Cauchy--Schwarz inequality at fixed $T$ gives $[1-\omega_k-\frac p4\alpha T^3]_+^2\le j\int_T^\infty W|F|^2ds$. Integrate over $0<T<Q^2$ and use Lemma \ref{L2}:
+\begin{equation}\label{master}\alpha\ \ge\ \frac{\pi^2}{768\,j}\int_0^{Q^2}\Big[1-\omega_k(T)-\frac p4\,\alpha T^3\Big]_+^2dT .\end{equation}
+
+\section{Proofs of the theorems}\label{proofs2}
+All constants are elementary. The repository has a program that checks them in exact arithmetic, and a second one that computes them by another method. We use $\int_0^1w^m\,d\xi=1-2m\int_0^1\frac{w^m}{1+w^2}dw$ and $[R-r]_+^2\ge R^2-2Rr$ for $R,r\ge0$.
+
+\begin{proof}[Proof of Theorem \ref{one1}] Take $k=\frac1{14}(24w-13w^3+3w^5)$. Then $k(1)=1$ and $14k'=3(5w^2-8)(w^2-1)$, so $k'(1)=0$ and $k$ increases from $0$ to $1$ on $[0,1]$. On the circle $\im k=2\sin^3\!\theta\,V$ with $V=\frac17(10-12c^2)$, so
+\[ j=\frac1{\pi^2}\int_0^1(1+c)^4V^2dc=\frac{5388}{1715\,\pi^2},\qquad\frac{\pi^2}{768\,j}=c_0 .\]
+$\bar k=\frac{121-156\ln2}{28}$, so $\frac2\pi\bar k=g$. $\re k=\frac c7(39-56c^2+24c^4)$ and $p=\max_{[0,1]}\frac{1+c}7|39-56c^2+24c^4|<6.36$. This proves the first formula. Let $\kappa\le1$, $Q\le1$ and $R=1-g\kappa$. The integral is at least $Q^2\big(R^2-2R\cdot\frac{1.59}4\alpha\big)$. For $\kappa=1$ this gives $\alpha\ge0.01975\,Q^2$, and more for smaller $\kappa$; for $\kappa=0.1$, $Q=1$ it gives $0.0368$.\end{proof}
+\begin{proof}[Proof of Theorem \ref{weak}] Take $k=\frac12(2w+w^3-w^5)=\frac12w(1+w^2)(2-w^2)$. Then $k(1)=1$, $k'(1)=0$, $k\ge0$ on $[0,1]$ and $k(i)=0$. $\im k=8\sin^3\!\theta\,c^2$, $j=\frac{11768}{315\,\pi^2}$, $\frac{\pi^2}{768j}\ge0.003395$, $\bar k=3\ln2-\frac74$, $\frac2\pi\bar k<0.2098$, $\re k=c(-3+12c^2-8c^4)$ and $p<3.172$. For $\kappa=Q=1$ as before.\end{proof}
+\begin{proof}[Proof of Theorem \ref{anyk}] For odd $n\ge3$ and $N=n+1$ take $k_n=\frac12\big((n+2)w^n-nw^{n+2}\big)$. Then $k_n(1)=1$, $k_n'(1)=0$, $k_n\ge0$.
+\emph{Window.} $d\xi=\frac{2(1-w^2)}{(1+w^2)^2}dw\le\frac{1-w^2}{2w^2}dw$, and the integral that remains equals $\frac3{(n-1)(n+3)}$. So $\bar k_n\le\frac3{N^2-4}$.
+\emph{The constant $j$.} $\im k_n=\cos\theta\sin N\theta-N\sin\theta\cos N\theta=(N^2-1)\int_0^\theta\sin\tau\sin N\tau\,d\tau$, so $|\im k_n|\le\min\big(\frac13N^3\theta^3,\sqrt{1+N^2\theta^2}\big)$. The weight is $\frac{(1+c)\sin\theta}{(1-c)^3}=\frac{\cos^3(\theta/2)}{2\sin^5(\theta/2)}\le\frac{16}{\theta^5}$. Splitting at $\theta=\frac{1.85}N$ gives
+$j\le\frac{4N^4}{\pi^2}\big(\frac{v^2}{18}+\frac1{4v^4}+\frac1{2v^2}\big)\big|_{v=1.85}\le\frac{1.431\,N^4}{\pi^2}$.
+\emph{The constant $p$.} $\re k_n=\cos\theta\cos N\theta+N\sin\theta\sin N\theta$, and $|\sin N\theta|\le N\cos\theta$ for even $N$, so $p\le2(1+N^2)$.
+\emph{Choice of $N$.} Let $N$ be the smallest even number $\ge4$ with $N^2-4\ge\frac{12\kappa}\pi$. Then $\frac{2\kappa}\pi\bar k_n\le\frac12$. Also $N\le4\sqrt\kappa$: $N=4$ for $\kappa\le\pi$, $N=6$ for $\pi<\kappa\le\frac{8\pi}3$, and beyond that $N\le2+\sqrt{4+12\kappa/\pi}\le4\sqrt\kappa$. Now \eqref{master} gives
+\[\alpha\ge\frac{\pi^4Q^2}{768\cdot1.431\,N^4}\Big(\frac14-\frac{(N^2+1)\alpha}8\Big),\qquad\text{so}\qquad\alpha\ge\frac{0.0221\,Q^2}{N^4}\ge\frac{8\cdot10^{-5}Q^2}{\kappa^2}.\qedhere\]\end{proof}
+\begin{proof}[Proof of Corollary \ref{nonew}] $\alpha\ge0$ by Lemma \ref{sr}. If $\alpha=0$, Lemma \ref{L2} and continuity give $M=0$ in the physical region, so $M(\cdot,t)=0$ for $\im s>0$ and $t<0$, against the pole at $s=0$. Let $0<\alpha<0.0197$ and suppose there is no such point. Then (W$_{1,Q}$) holds with $Q^2=\min(1,51\alpha)$, and the proof of Theorem \ref{one1} gives $\alpha\ge0.01975\,Q^2$. For $Q=1$ this contradicts $\alpha<0.0197$, and otherwise $0.01975\cdot51>1$. The last claim is Theorem \ref{anyk}.\end{proof}
+\begin{proof}[Proof of Corollary \ref{avg}] Let $k$ be the kernel of Theorem \ref{one1} and $v=w^2\le1$. From $(24-13v+3v^2)(1+v)-28=(v-1)^2(3v-4)\le0$ we get $k\le\frac{2w}{1+w^2}=\frac xa$. So $\omega_k(T)\le\frac{T^2}{\pi a}\int_0^ax(\im M)_+dx=\omega(T)$, and \eqref{master} gives the formula. $\omega_1$ is computed in Proposition \ref{loop}. The four numbers are lower Riemann sums in rational arithmetic: the right side decreases in $\alpha$, so it is enough that at the stated value it is not below this value.\end{proof}
+For large $K$ the bound behaves like $c_0\cdot4.897\cdot\frac{32}{45}K^{-1/4}=0.14\,K^{-1/4}$.
+\begin{proof}[Proof of Theorem \ref{eucl}] At fixed $T$ let $\Phi(z)=\frac{F(z)(z^2-a^2)}{(z-iY)(z+iY)^3}$. For $\im z>0$ it is analytic except at $iY$; it is continuous on the real axis, where $F(\pm a)=1$; and it is $o(1/z)$ at infinity because $sM\to0$. The residue at $iY$ gives $\int_{\mathbb R}\Phi\,dx=\frac{\pi(Y^2+a^2)}{4Y^3}F(iY)$. As $|F(-x)|=|F(x)|$ and $\int_0^a(a^2-x^2)dx=\frac{T^3}{12}$,
+\[\int_a^\infty|F|\,\frac{x^2-a^2}{(x^2+Y^2)^2}\,dx\ \ge\ \frac1Y\Big(\frac{\pi\phi_0}8-\frac K{12}\frac{T^3}{Y^3}\Big).\]
+For Cauchy--Schwarz with the weight $W$, use $x^2-a^2=s(s-T)$ and $s=x+a$. The dual factor is $\frac1{8T}\int_a^\infty\frac{(x+a)^5(x-a)}{(x^2+Y^2)^4}dx$. Since $(1+r)^5(1-r)\le1+4r+5r^2$ for $r\ge0$, it is at most
+$\frac1{8T}\cdot\frac\pi{32Y}\big(5+3.4\frac TY+1.25\frac{T^2}{Y^2}\big)$, by $\int_0^\infty\frac{x^6,\,x^5,\,x^4}{(1+x^2)^4}dx=\frac{5\pi}{32},\frac16,\frac\pi{32}$. Integrate over $T$ and use Lemma \ref{L2}.\end{proof}
+
+\section{What the condition means, where it holds and where it fails}\label{mean}
+\begin{proposition}\label{loop} In the window, for $u<s$, the one-loop term satisfies
+\[0\ \le\ \im M_1\ \le\ \frac{\pi^3}{1152}\,|t|\ =\ \frac{\pi^3|t|^4}{4608}\cdot\frac4{|t|^3},\]
+and the upper bound is approached as $u\to0$. So $M_1$ satisfies the inequality of \emph{(W$_{\kappa,Q}$)} with $\kappa=0.00673\,Q^8$. Moreover $\frac{2T}\pi\int_0^{T/2}x\im M_1dx=\frac{\pi^2(3\pi^2-29)}{3456}\,T^4$.\end{proposition}
+\begin{proof} By homogeneity let $T=1$, so $s+u=1$; put $\varrho=su$ and $L(v)=\int_0^1\frac{x^2dx}{1-vx}=v^{-3}\big(-\ln(1-v)-v-\frac{v^2}2\big)$. At $s+i0$, $u-i0$ the definition of $M_1$ gives
+\[\frac{\im M_1}\pi=\int_0^\infty\!\frac{\rho_1(s,q)-\rho_1(u,q)}{q+1}\,dq+\mathrm{PV}\!\!\int_0^\infty\!\frac{\rho_1(s,q)}{q-u}\,dq-\mathrm{PV}\!\!\int_0^\infty\!\frac{\rho_1(u,q)}{q-s}\,dq .\]
+With $\mathrm{PV}\int_0^\infty\frac{q^2dq}{(A+q)^3(q-v)}=\frac3{2(A+v)}-\frac A{(A+v)^2}-\frac{v^2\ln(|v|/A)}{(A+v)^3}$ for $A>0$, $v\ne-A$, this becomes $\im M_1=\pi c_1H$, where $H=E(s)-E(u)$ and $E(s)=s^2(\frac32-s)+s^2L(u)+s^2u^2\ln\frac su$. Using $s^3-u^3=(s-u)(1-\varrho)$ and $(1-sx)(1-ux)=1-x+\varrho x^2$,
+\[ H=(s-u)\Big(\frac12+\varrho+J\Big)+2\varrho^2\ln\frac su,\qquad J=\int_0^1x^2\,\frac{1-x+\varrho x}{1-x+\varrho x^2}\,dx .\]
+All terms are non-negative. For the upper bound, the fraction is at most $1+\varrho x$, so $J\le\frac13+\frac\varrho4$. Also $s-u=\sqrt{1-4\varrho}\le1-2\varrho$ and $\ln\frac su\le\frac{s-u}{\sqrt\varrho}$. Hence
+\[ H\le\tfrac56-\tfrac5{12}\varrho-\tfrac52\varrho^2+2\varrho\sqrt{\varrho(1-4\varrho)}\ \le\ \tfrac56,\]
+because $2\sqrt{\varrho(1-4\varrho)}$ is at most $\frac25$ for $\varrho\le\frac1{20}$, and at most $\frac12\le\frac5{12}+\frac52\varrho$ for $\varrho\ge\frac1{20}$. As $\pi c_1\cdot\frac56=\frac{\pi^3}{1152}$, the bounds follow, and $H\to\frac56$ as $u\to0$.
+For the average, $\int_{1/2}^1(s-\frac12)H\,ds=\int_0^1(s-\frac12)E(s)\,ds$ by antisymmetry. The three terms of $E$ give $\frac1{20}$, $\sum_{k\ge0}\frac{2-k}{(k+1)(k+2)(k+3)^2(k+4)}=\frac{5\pi^2-49}{12}$ and $\frac1{180}$. Multiply the sum by $2c_1=\frac{\pi^2}{480}$.\end{proof}
+The closed form of $H$ agrees numerically with the published amplitude \cite[(B11)]{GPV}, continued to $s+i0$, $u-i0$.
+
+\textbf{Meaning.} The left side of (W$_{\kappa,Q}$) contains the absorptive part of the $s$ channel, continued from the physical region to $\cos\theta=1+\frac{2t}s<-1$, minus that of the $u$ channel. There the $G_\ell$ grow without bound in $\ell$. With a mass gap the partial-wave sum would still converge near the physical region. With massless exchange it need not, and unitarity, which sees only $|\cos\theta|\le1$, gives no bound of any size. So the condition limits how strongly
+a low-energy amplitude may absorb at large impact parameter. This reading is a heuristic. The mathematical content is only the inequality.
+
+\textbf{Where we expect it.} At one loop the ratio of $\im M$ to the bound with $\kappa=1$ is at most $\frac1{148}$ for $|t|\le1$, by Proposition \ref{loop}. It is $0.11$ at $|t|=2$ and reaches $1$ at $|t|=3.5$, where the expansion fails anyway. In this sense (W$_{1,1}$) says that low-energy perturbation theory does not fail by a factor of a hundred at $|s|,|t|,|u|\le1$ in Planck units. For the full theory we do not prove this. The higher orders in the window are not bounded here.
+
+\textbf{Where it fails.} It is not a property of every string vacuum. With $\ell_P^4=g_s\alpha'^2$ the first massive string level lies at $s=4\sqrt{g_s}$ in Planck units. For weak coupling, $g_s<\frac1{16}$, it is inside the window for some $|t|\le1$. At tree level $M$ has there the pole $\frac1{m^4(m^2-s)}$ with $m^2=4\sqrt{g_s}$, so $\im M$ is a positive delta function and (W$_{\kappa,Q}$) fails for every $\kappa$ once $Q^2>m^2$. With loops the level gets a small width; we expect the same, but we do not prove it. In that range $\alpha>2.4$, so the conclusion of Theorem \ref{one1} is true, but not for the reason given here. The average $\omega(T)$ of Corollary \ref{avg} stays finite in this case, and is the better quantity there. Near the
+string minimum $\alpha=0.1389$ the coupling is of order one and the first level lies at $s\approx4$, outside the window for $|t|\le1$; whether (W$_{1,1}$) is true there depends on corrections that, as far as we know, have not been bounded. In general (W$_{\kappa,Q}$) is meant for $Q^2$ below the first massive level.
+
+\textbf{The functions of the first part.} By Corollary \ref{nonew} each of them with $\alpha<0.0197$ violates (W$_{1,Q}$) at some $|t|\le51\,\alpha$. One sees this directly in a simplified member of the family, $\Theta=1$, no second term, $n=1$, $\delta=1$, which is not unitary but satisfies \eqref{wsr}. For $\nu_0|t|=0.3,\,3,\,30,\,300,\,3000$ the window carries $0.000$, $0.006$, $0.256$, $0.845$ and $0.986$ of the sum rule with the kernel of Theorem \ref{one1}, and the largest $\im M$ in the window is about
+$1.4$, $21$, $109$, $76$ and $326$ times $4/|t|^3$. The sum rule itself was found to hold to $10^{-7}$ in this test.
+
+\textbf{Size of the constants.} All bounds here are below the numerical minima $0.13\pm0.02$ \cite{GPV}, $0.124\pm0.003$ \cite{GMPV} and $0.114\pm0.003$ \cite{AGH} and below the string value $0.1389$, and they do not explain them. The method has a limit. If $stu\,M=1$ held for all $|t|\le1$ and all energies, then by the exchange of $t$ and $u$ it would also hold for $|u|\le1$, and Lemma \ref{L2} would give only $\frac{\pi^2}{128}=0.077$ from these two ranges. Without this exchange, as in the proofs above, it would give $\frac{\pi^2}{192}=0.051$. A numerical search over kernels with four terms, which also uses the exchange of $t$ and $u$, gives about $0.029$ in place of $0.0197$ for $\kappa=Q=1$; this number is not proved.
+
+\section{What stays open}\label{stays}
+(a) Does the infimum stay zero if elastic unitarity is imposed at threshold up to the order at which production starts, or if the whole perturbative expansion is prescribed as an asymptotic series? (b) Up to which energy $s_0$, and with which error, does the
+low-energy expansion hold in a consistent theory? Together with Proposition \ref{low0} an answer gives a positive bound. (c) What is the infimum if $|stu\,M|$ is bounded in part of $\cD$ by a fixed constant? Theorem \ref{eucl} answers a part of this: a bound in the window is enough if $stu\,M$ is also bounded below by a positive constant at one imaginary energy. The bound alone is open. (d) What is the infimum if elastic eikonal scattering is imposed at large impact parameter, or full multi-particle unitarity?
+(e) The same questions in nine and eleven dimensions. (f) Can (W$_{\kappa,Q}$), or a bound on $\omega(T)$, be derived from a controlled low-energy expansion? This needs a bound on all higher orders in the window. (g) How large is $\im M$ in the window for the minimising amplitudes of the numerical searches \cite{GPV,GMPV,AGH}?
+
+\section*{What is new in version 2.0}
+Version 1.1 consisted of the first part. The theorems, lemmas and propositions numbered 1 to 9 and their proofs are unchanged. New are Sections \ref{suff} to \ref{mean}: the further condition, Theorems \ref{one1}, \ref{weak}, \ref{anyk} and \ref{eucl}, Corollaries \ref{nonew} and \ref{avg}, Lemmas \ref{sr} to \ref{win} and Proposition \ref{loop}, with five programs. Lemma \ref{sr} removes the sum rule from the assumptions of Proposition \ref{low0} and from the statement about the infimum.
+Open question (c) is partly answered by Theorem \ref{eucl}. The study \cite{AGH}, which version 1.1 called announced, has appeared and is discussed, and \cite{GRS} has been added. The title, the abstract and the introduction describe both parts.
 
 \section*{Formal proof in Lean 4}
-A weaker statement is proved in Lean~4 (version 4.35.0) with the library Mathlib. For every $\varepsilon>0$ there is a function $M$, symmetric, real and analytic on $\cD$ and with boundary values in the physical region, that satisfies (A2), (A3) and (A4) and has $R^4$ coefficient in $(0,\varepsilon)$. This function is not \eqref{M} but a simpler one, and it does not satisfy (A5): at low energy its absorption is of order $s^{1/2}$, larger than the one-loop term.
+Only a weaker form of the first result is proved in Lean. Nothing of the second part is.
+
+The statement is proved in Lean~4 (version 4.35.0) with the library Mathlib. For every $\varepsilon>0$ there is a function $M$, symmetric, real and analytic on $\cD$ and with boundary values in the physical region, that satisfies (A2), (A3) and (A4) and has $R^4$ coefficient in $(0,\varepsilon)$. This function is not \eqref{M} but a simpler one, and it does not satisfy (A5): at low energy its absorption is of order $s^{1/2}$, larger than the one-loop term.
 The statement is \texttt{R4Statement.small\_R4\_growth} in the file \texttt{QGRfStatements.lean}, which repeats every definition. It contains the convergence of all partial-wave integrals. Nothing is assumed, and the proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proof by hand for this simpler function is in the file \texttt{PROOF.md} next to the Lean files. It avoids any analysis at large spin: all Taylor coefficients of the amplitude in $\cos^2\theta$ have positive imaginary part, and powers of $\cos^2\theta$ have non-negative partial waves.
 
-\emph{Not in Lean.} Theorem \ref{main} itself, that is (A5), the function \eqref{M} and its value of $\alpha$; in (A1), continuity at boundary points outside the physical region; the failure of (A5) just mentioned; the forward sum rule, $\alpha\ge0$ and Proposition \ref{low0}. The relation $T=8\pi G\,s^4M$ and the constant $C_G$ enter as definitions. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+\emph{Not in Lean.} Theorem \ref{main} itself, that is (A5), the function \eqref{M} and its value of $\alpha$; in (A1), continuity at boundary points outside the physical region; the failure of (A5) just mentioned; the forward sum rule, $\alpha\ge0$ and Proposition \ref{low0}; and everything in Sections \ref{suff} to \ref{mean}. The relation $T=8\pi G\,s^4M$ and the constant $C_G$ enter as definitions. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
-\begin{thebibliography}{9}\itemsep0pt
+\begin{thebibliography}{99}\itemsep0pt
 \bibitem{GPV} A.~Guerrieri, J.~Penedones, P.~Vieira, Where is string theory?, Phys.\ Rev.\ Lett.\ 127 (2021) 081601, arXiv:2102.02847.
 \bibitem{GMPV} A.~Guerrieri, H.~Murali, J.~Penedones, P.~Vieira, Where is M-theory in the space of scattering amplitudes?, arXiv:2212.00151.
 \bibitem{HZ} K.~H\"aring, A.~Zhiboedov, The stringy S-matrix bootstrap: maximal spin and superpolynomial softness, arXiv:2311.13631.
 \bibitem{CMRS} S.~Caron-Huot, D.~Maz\'a\v c, L.~Rastelli, D.~Simmons-Duffin, Sharp boundaries for the swampland, arXiv:2102.08951.
 \bibitem{DS} D.~Das, A.~Sinha, Black hole scales in the gravitational S-matrix, arXiv:2612.06779.
-\bibitem{AGH} Armanini, Guerrieri and H\"aring, to appear, as announced in arXiv:2612.18881.
+\bibitem{AGH} E.~Armanini, A.~Guerrieri, K.~H\"aring, Tracking String Theory across Dimensions, arXiv:2612.37743 (22 December 2026).
+\bibitem{GRS} S.~Ghosh, P.~Raman, A.~Sinha, Celestial insights into the S-matrix bootstrap, JHEP 08 (2022) 216, arXiv:2204.07617.
 \bibitem{GSB} M.~B.~Green, J.~H.~Schwarz, L.~Brink, $N=4$ Yang--Mills and $N=8$ supergravity as limits of string theories, Nucl.\ Phys.\ B 198 (1982) 474.
+\bibitem{Stein} E.~M.~Stein, Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals, Princeton University Press, 1993.
 \end{thebibliography}
 \end{document}

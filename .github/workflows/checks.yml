@@ -1,0 +1,67 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash          # bash with -e and pipefail: a program that ends with an error fails the job
+    working-directory: programs
+jobs:
+  programs:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 'First part: exact statements'
+            command: 'identities.py'
+            expect: 'RESULT: 18 of 18 checks agree'
+          - name: 'First part: one-loop term'
+            command: 'one_loop_term.py'
+            expect: 'RESULT: ALL AGREE'
+          - name: 'First part: symmetry and growth'
+            command: 'symmetry_and_growth.py'
+            expect: 'RESULT: ALL TESTS AS EXPECTED'
+          - name: 'First part: unitarity in the two limits (illustration)'
+            command: 'unitarity_limits.py'
+            expect: 'both must be >= 1: YES'
+          - name: 'First part: unitarity at finite scale, low energy (illustration)'
+            command: 'unitarity_finite_scale.py low'
+            expect: 'must be >= 1: YES'
+          - name: 'First part: unitarity at finite scale, high energy (illustration)'
+            command: 'unitarity_finite_scale.py high'
+            expect: 'must be >= 1: YES'
+          - name: 'Second part: constants, exact arithmetic'
+            command: 'lower_constants_exact.py'
+            expect: 'RESULT: 18 of 18 exact checks hold; 6 of 6 false statements rejected'
+          - name: 'Second part: constants, second method'
+            command: 'lower_constants_numeric.py'
+            expect: 'RESULT: 19 of 19 checks agree; 3 of 3 controls fail as they must'
+          - name: 'Second part: sum rule in the window'
+            command: 'window_sum_rule.py'
+            expect: 'RESULT: 17 of 17 checks agree; 7 of 7 controls fail as they must'
+          - name: 'Second part: one loop in the window'
+            command: 'one_loop_window.py'
+            expect: 'RESULT: 6 of 6 checks agree; 2 of 2 controls fail as they must'
+          - name: 'Second part: search over kernels (illustration)'
+            command: 'kernel_search.py'
+            expect: 'RESULT: AS EXPECTED'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Run the program
+        run: |
+          python ${{ matrix.command }} | tee out.txt
+      - name: The positive result must be printed
+        env:
+          EXPECT: ${{ matrix.expect }}
+        run: |
+          grep '^RESULT' out.txt | grep -F -- "$EXPECT"

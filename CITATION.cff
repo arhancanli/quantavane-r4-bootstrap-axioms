@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this proof or the programs, please cite them as below, together with Guerrieri, Penedones and Vieira (arXiv 2102.02847) and Guerrieri, Murali, Penedones and Vieira (arXiv 2212.00151)."
+message: "If you use these proofs or the programs, please cite them as below, together with Guerrieri, Penedones and Vieira (arXiv 2102.02847) and Guerrieri, Murali, Penedones and Vieira (arXiv 2212.00151)."
 type: article
-title: "The R^4 coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone"
+title: "The R^4 coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone, and a low-energy condition that gives a positive bound"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-23
-version: "1.1"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-r4-bootstrap-axioms"

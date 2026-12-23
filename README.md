@@ -1,9 +1,11 @@
 # The R⁴ coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone, and a low-energy condition that gives a positive bound
 
-**Arhan Canli** (Quantavane). Preprint, December 2026 (version 2.0, 23 December 2026): [`paper/main.pdf`](paper/main.pdf). Analytic proofs, not peer reviewed. Only a weaker version of the first result is proved in Lean 4.
+**Arhan Canli** (Quantavane). Preprint, December 2026 (version 2.1, 23 December 2026): [`paper/main.pdf`](paper/main.pdf). Analytic proofs, not peer reviewed. Only a weaker version of the first result is proved in Lean 4.
 
 In ten dimensions the first correction to maximal supergravity is the R⁴ term, with coefficient α in Planck units. String theory gives every α ≥ 0.1389. How small can α be if one asks only for general principles, and what must be added to get a positive bound?
 
+
+**Version 2.1** corrects one number of the numerical illustration in Section 8: on a finer grid the smallest unitarity ratio at high energy is 5.085, not 7.87. Unitarity (a ratio of at least 1) holds as before, and no theorem or proof uses this number.
 ## What is not enough
 **Theorem 4.** For every ε > 0 there is a function M(s,t,u) with
 - full crossing symmetry and analyticity in the cut domain,

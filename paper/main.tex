@@ -13,7 +13,7 @@
 \newcommand{\tr}{a^{\rm tree}}\newcommand{\bom}{\bar\omega}
 \title{The $R^4$ coefficient in ten dimensions is not bounded\\ away from zero by crossing, analyticity and unitarity alone,\\ and a low-energy condition that gives a positive bound}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026 (version 2.0, 23 December 2026)}
+\date{Preprint, December 2026 (version 2.1, 23 December 2026)}
 \begin{document}
 \maketitle\sloppy
 
@@ -269,7 +269,7 @@ proposition gives $0.059$, which is below the values $0.11$--$0.14$ of the boots
 
 \section{A numerical illustration}\label{num}
 Theorem \ref{main} shows that constants exist; it does not compute them. As an illustration, not part of the proof, two separately written programs evaluated the partial waves in double precision, with $n=\infty$, $\delta=\frac15$, $L=400$, $B=10^7$, $\Xi(r)=(1+Br)(1-r^2/60^2)^4$ on $[0,60]$, $\kappa=0.005$, $\sigma_c=10^{20}$, so that $\alpha=1.85\cdot10^7/\nu_0$. Let $\mathcal R=2\im a_\ell/|a_\ell|^2$; unitarity is $\mathcal R\ge1$.
-One program works in the limit $\nu_0\to\infty$ and finds $\mathcal R\ge62.7$ at fixed $s\nu_0$, on 50 energies with $10^{-3}\le s\nu_0\le3\cdot10^{22}$, and $\mathcal R\ge7.87$ at fixed $s/\nu_0^3$. The other works at $\nu_0=10^9$, where $\alpha=0.0185$, with all terms added, and finds the same two numbers; for $s\nu_0\to0$ the ratio tends to $1$ from above, as it must by (A5) ($1.11$ at $s\nu_0=10^{-8}$). For the first term of \eqref{M} alone $\mathcal R$ falls to about $-9\cdot10^6$ near $s\nu_0=1$, so $N$ is needed.
+One program works in the limit $\nu_0\to\infty$ and finds $\mathcal R\ge62.7$ at fixed $s\nu_0$, on 50 energies with $10^{-3}\le s\nu_0\le3\cdot10^{22}$, and $\mathcal R\ge7.87$ on its grid at fixed $s/\nu_0^3$. The other works at $\nu_0=10^9$, where $\alpha=0.0185$, with all terms added, and finds the same two numbers on the same grid. On a finer grid the second minimum is lower: $\mathcal R=5.085$ at $Ls/\nu_0^3=0.0119$, $\ell=0$ (version 2.0 gave the value on the coarse grid only); for $s\nu_0\to0$ the ratio tends to $1$ from above, as it must by (A5) ($1.11$ at $s\nu_0=10^{-8}$). For the first term of \eqref{M} alone $\mathcal R$ falls to about $-9\cdot10^6$ near $s\nu_0=1$, so $N$ is needed.
 These are samples in $s$ and $\ell$, limited by double precision to low spins at small $s\nu_0$, and not a certificate. No attempt was made to make the constants small.
 
 \section{What these functions are not}\label{open}

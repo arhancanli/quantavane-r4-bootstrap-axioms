@@ -1,11 +1,9 @@
 # The R⁴ coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone, and a low-energy condition that gives a positive bound
 
-**Arhan Canli** (Quantavane). Preprint, December 2026 (version 2.1, 23 December 2026): [`paper/main.pdf`](paper/main.pdf). Analytic proofs, not peer reviewed. Only a weaker version of the first result is proved in Lean 4.
+**Arhan Canli** (Quantavane). Preprint, December 2026 (version 2.2, 24 December 2026): [`paper/main.pdf`](paper/main.pdf). Analytic proofs, not peer reviewed. Only a weaker version of the first result is proved in Lean 4.
 
 In ten dimensions the first correction to maximal supergravity is the R⁴ term, with coefficient α in Planck units. String theory gives every α ≥ 0.1389. How small can α be if one asks only for general principles, and what must be added to get a positive bound?
 
-
-**Version 2.1** corrects one number of the numerical illustration in Section 8: on a finer grid the smallest unitarity ratio at high energy is 5.085, not 7.87. Unitarity (a ratio of at least 1) holds as before, and no theorem or proof uses this number.
 ## What is not enough
 **Theorem 4.** For every ε > 0 there is a function M(s,t,u) with
 - full crossing symmetry and analyticity in the cut domain,
@@ -34,7 +32,12 @@ The paper also proves the inequality α ≥ (2/π) ∫ Im M(s,0) ds/s from the c
 
 ## What was known
 Guerrieri, Penedones and Vieira ([arXiv 2102.02847](https://arxiv.org/abs/2102.02847)) obtained α ≥ 0 from a dispersion relation and found numerical minima near 0.13 with a crossing symmetric ansatz. Later numerical values are 0.124 ± 0.003 (with Murali, [arXiv 2212.00151](https://arxiv.org/abs/2212.00151)) and 0.114 ± 0.003 (Armanini, Guerrieri and Häring, [arXiv 2612.37743](https://arxiv.org/abs/2612.37743)). The bounds here are weaker than these minima and do not explain them.
-For weakly coupled gravity in four dimensions Häring and Zhiboedov ([arXiv 2311.13631](https://arxiv.org/abs/2311.13631)) found that the lower bound extrapolates to about 0. A conditional positive bound under a different assumption, typical realness, is in Ghosh, Raman and Sinha ([arXiv 2204.07617](https://arxiv.org/abs/2204.07617)). If you know an earlier statement of either result, please open an issue and it will be credited.
+For weakly coupled gravity in four dimensions Häring and Zhiboedov ([arXiv 2311.13631](https://arxiv.org/abs/2311.13631)) found that the lower bound extrapolates to about 0. A conditional positive bound under a different assumption, typical realness, is in Ghosh, Raman and Sinha ([arXiv 2204.07617](https://arxiv.org/abs/2204.07617)). 
+Functions that satisfy the axioms of scattering theory exactly, without being the amplitudes of a theory, are an old subject for massive particles: Atkinson (1968) and Kupsch, see the review by J. Kupsch ([arXiv 0801.4871](https://arxiv.org/abs/0801.4871)). Tourkine and Zhiboedov ([arXiv 2303.08839](https://arxiv.org/abs/2303.08839)) compute such amplitudes numerically in three and four dimensions. The functions of Theorem 4 are of this kind, with graviton exchange added; we know of no earlier construction with it.
+
+For the functions of Theorem 4 the growth T/s² → 0 is proved. The second result assumes a weaker growth condition, T/s³ → 0 at fixed t < 0. Häring and Zhiboedov ([arXiv 2202.08280](https://arxiv.org/abs/2202.08280)) derive T/s² → 0 at fixed t < 0 for gravity in ten dimensions, for scalar external particles, from unitarity, analyticity, crossing, at most subexponential growth, regularity, and the assumption that scattering at large impact parameter follows general relativity. They do not treat the R⁴ coefficient. The bound near t = 0 and the additional condition on Im M do not follow from their work.
+
+If you know an earlier statement of either result, please open an issue and it will be credited.
 
 ## What it does not say
 The functions of Theorem 4 are not supergravity amplitudes. They follow the one-loop term only in an energy range that shrinks to zero with ε, and they absorb where supergravity is still elastic. The second result is a theorem about amplitudes that satisfy the additional condition. It is not a bound on α in quantum gravity. Nothing is said about the limit of the numerical ansatz.
@@ -44,6 +47,13 @@ A weaker version of Theorem 4 is proved in Lean 4 with Mathlib (folder `lean`; [
 It is a simpler function than the one in the paper, and it does not have the one-loop term. Only the three standard axioms are used. The statement, with every definition written out, is `R4Statement.small_R4_growth` in [`lean/QGRfStatements.lean`](lean/QGRfStatements.lean); the proof by hand is in [`lean/PROOF.md`](lean/PROOF.md).
 
 Not in Lean: Theorem 4 as stated above, because of the one-loop term; continuity of M at the boundary of the cut domain outside the physical region; Proposition 9; and everything in the second part (Sections 9 to 12).
+
+## Versions
+- **2.2** (24 December 2026): earlier work that was missing is credited (Atkinson, Kupsch, Tourkine and Zhiboedov, and the growth bounds of Häring and Zhiboedov). The theorems, their numbers, the proofs, the programs and the Lean files are unchanged.
+- **2.1** (23 December 2026): one number of the numerical illustration in Section 7 corrected. On a finer grid the smallest unitarity ratio at high energy is 5.085, not 7.87. Unitarity (a ratio of at least 1) holds as before, and no theorem or proof uses this number.
+- **2.0** (23 December 2026): the low-energy condition that gives a positive bound.
+- **1.1** (23 December 2026): a weaker version of the first result, without the one-loop term, proved in Lean 4.
+- **1.0** (22 December 2026, UTC): first version.
 
 ## Programs
 The proofs are analytic. A computer is used only to evaluate elementary constants of the second part, in exact arithmetic. `programs/` holds these checks, numerical tests of the formulas and numerical illustrations. See [`programs/README.txt`](programs/README.txt). They run in a [public workflow](https://github.com/arhancanli/quantavane-r4-bootstrap-axioms/actions/workflows/checks.yml).
